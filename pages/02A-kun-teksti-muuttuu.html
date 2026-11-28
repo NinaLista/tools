@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"/><meta content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" http-equiv="Content-Security-Policy"/><title>Kun teksti muuttuu</title><style>
+body{margin:0;background:#fff;color:#262523;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+main{width:980px;margin:0 auto;padding:28px 0 60px}
+h1{font:700 46px/1.05 Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:700 24px Georgia,serif;color:#842344;margin:38px 0 6px}
+.eyebrow{font:700 14px Georgia,serif;color:#842344}
+.lead{font-size:18px;max-width:760px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:22px 0 0;border:1px solid #d9d3ce}
+.steps div{padding:12px 16px;border-left:1px solid #d9d3ce}.steps div:first-child{border-left:0}
+.steps b{display:block;font:700 18px Georgia,serif;color:#842344}.steps span{font-size:14px}
+.sub{margin:0 0 12px;color:#5e5b57;max-width:780px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{border:1px solid #d9d3ce;padding:14px 18px}.box h3{margin:0 0 6px;font:700 14px system-ui,sans-serif;color:#5e5b57}
+.box p{margin:0;font:20px/1.8 Georgia,serif}
+mark{background:#e1edf6;color:#173f5c;padding:1px 2px;border-bottom:2px solid #245b80}
+mark sup{font:700 11px system-ui,sans-serif;color:#fff;background:#245b80;border-radius:8px;padding:0 5px;margin-left:2px}
+ol.ch{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+ol.ch li{display:grid;grid-template-columns:28px 1fr;gap:6px}
+.nr{font:700 12px system-ui,sans-serif;color:#fff;background:#245b80;border-radius:10px;height:20px;width:20px;text-align:center;line-height:20px;margin-top:3px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid #d9d3ce;padding:7px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid #262523;font-size:14px}
+td.y{text-align:center;background:#e1edf6;color:#173f5c;font-weight:700;width:90px}td.no{text-align:center;color:#8a847d;width:90px}
+.mx thead th{text-align:center;width:90px}.mx thead th:first-child{text-align:left;width:auto}
+th small{font-weight:400;color:#5e5b57}
+td.n{text-align:right;font-variant-numeric:tabular-nums;width:90px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.note{font-size:14px;color:#5e5b57;margin:8px 0 0;max-width:860px}
+.fam td:first-child{width:170px;font-weight:700}.fam td:nth-child(2){width:330px}
+.end{margin-top:38px;border-top:3px solid #842344;padding-top:14px;font-size:18px;max-width:820px}
+footer{margin-top:26px;font-size:13px;color:#5e5b57}
+
+.steps div{border-top:5px solid #842344;position:relative;background:#fff4d6}.steps div:nth-child(2){border-top-color:#245b80;background:#fff4d6}.steps div:nth-child(3){border-top-color:#50613b;background:#fff4d6}
+.steps div:not(:last-child)::after{content:'→';position:absolute;right:-13px;top:14px;z-index:2;background:#fff;border:1px solid #d9d3ce;border-radius:50%;width:24px;height:24px;line-height:22px;text-align:center;font-weight:700}
+.steps b{font-size:20px}.steps div:nth-child(2) b{color:#245b80}.steps div:nth-child(3) b{color:#50613b}
+mark.m1{background:#dce9f4;border-bottom-color:#245b80;color:#173f5c}mark.m2{background:#f6e3ea;border-bottom-color:#842344;color:#5d1830}mark.m3{background:#e8eddf;border-bottom-color:#50613b;color:#34421f}mark.m4{background:#f5e8d2;border-bottom-color:#94631d;color:#654212}
+mark.m1 sup{background:#245b80}mark.m2 sup{background:#842344}mark.m3 sup{background:#50613b}mark.m4 sup{background:#94631d}
+.nr.n1,.dot.k1{background:#245b80}.nr.n2,.dot.k2{background:#842344}.nr.n3,.dot.k3{background:#50613b}.nr.n4,.dot.k4{background:#94631d}
+.box{border-top:4px solid #8a847d}.box+.box{border-top-color:#245b80}
+.mx{font-size:15px}.mx tbody th,.mx tbody td{padding:9px 10px}.mx tbody tr:nth-child(even){background:#faf8f7}
+.dot{display:inline-block;width:24px;height:24px;border-radius:50%;vertical-align:middle}.dot.off{background:none;border:2px dashed #cfcac4;box-sizing:border-box}
+td.d{text-align:center;width:90px}td.cnt{width:130px;text-align:center;color:#5e5b57}.mx thead th{vertical-align:bottom}
+.mx .nr{display:inline-block;margin:0}.mx tr.sum th,.mx tr.sum td{border-top:2px solid #262523;font-size:14px}
+.bars{border:1px solid #d9d3ce;padding:12px 16px}.bars h3{margin:0 0 4px;font:700 18px Georgia,serif;color:#842344}
+.leg{font-size:13px;color:#5e5b57;margin-bottom:8px}.leg i{display:inline-block;width:12px;height:12px;margin:0 3px 0 10px;vertical-align:-1px}.leg i:first-child{margin-left:0}
+i.v1,.bar.v1{background:#8a847d}i.v2,.bar.v2{background:#245b80}
+.br{margin:0 0 12px}.bl{font-size:14px;margin-bottom:2px}.bt{display:flex;align-items:center;gap:8px;height:20px;margin-bottom:2px}
+.bar{display:block;height:16px;min-width:2px}.bt em{font-style:normal;font-size:14px;font-variant-numeric:tabular-nums;font-weight:700}.bt small{font-weight:400;color:#5e5b57}
+</style></head><body><main>
+<div class="eyebrow">Linguistic Change Profiler</div>
+<h1>Kun teksti muuttuu</h1>
+<p class="lead">Tekstin lukijalla on tuntuma, että toinen versio on toisenlainen kuin ensimmäinen. Tuntumaa voi testata, osoittaa ja jäsennellä: mitä tekstissä muuttui, kuinka monessa kohdassa ja millä mittareilla sitä voi laskea. Luvut eivät kerro, onko muutos "hyvä" vai "huono". Ne kertovat, missä muutokset ovat ja kuinka paljon niitä on. Määrällisten rakenteiden osoittaminen tarvitsee tuekseen laadullista lähilukua, tekstien ja niiden tarkoituksen tuntemusta sekä kielen tajua: mitä muutos juuri tässä tekstissä tekee ja vastaako se tuntumaa.</p>
+<div class="steps"><div><b>1 · Tuntuma</b><span>”V2 on  muokattu.” Työ alkaa tästä.</span></div><div><b>2 · Rakenne</b><span>Muutoksia tunnistetaan ja lasketaan: mitä, missä, kuinka monta. </span></div><div><b>3 · Lähiluku</b><span>Lukija päättää, mitä muutos merkitsee ja vastaako se tuntumaa. Tuntumaa voi todentaa, tarkentaa. Määrä ei ole yhtä kuin laatu. Yksittäiset muutokset samallakaan mittarilla eivät useinkaan ole keskenään samanveroisia.</span></div></div>
+
+<h2>1 · Yksi kohta tekstistä</h2>
+<p class="sub">Katkelma Waldemar Bonselsin <i>Maija-Mehiläisen ihmeellisistä seikkailuista</i> (suom. Hannes Salovaara). V2 on editoitu versio. Esimerkkiä varten on valittu muutama mahdollinen tarkastelutapa. Muutokset on numeroitu.</p>
+<div class="pair"><div class="box"><h3>V1</h3><p>Maija näki <mark class="m1">mehiläisten kiiruhtavan<sup>1</sup></mark> <mark class="m3">toinen toisensa perästä<sup>3</sup></mark> ohitseen<mark class="m2">, ja<sup>2</sup></mark> niin kova oli kiire, että jotkut …</p></div>
+<div class="box"><h3>V2</h3><p>Maija näki<mark class="m1">, kuinka mehiläinen<sup>1</sup></mark> <mark class="m3">toisensa jälkeen<sup>3</sup></mark> <mark class="m1">riensi<sup>1</sup></mark> <mark class="m4">hänen<sup>4</sup></mark> ohitseen<mark class="m2">.<sup>2</sup></mark> Niin kova oli kiire, että jotkut …</p></div></div>
+<ol class="ch">
+<li><span class="nr n1">1</span><span><b>Lauseenvastike muuttuu sivulauseeksi.</b> ”mehiläisten kiiruhtavan” (partisiippi) → ”kuinka mehiläinen … riensi” (persoonamuotoinen verbi).</span></li>
+<li><span class="nr n2">2</span><span><b>Virke jakautuu kahtia.</b> Pilkku ja <i>ja</i> vaihtuvat pisteeseen.</span></li>
+<li><span class="nr n3">3</span><span><b>Ilmaus vaihtuu.</b> ”toinen toisensa perästä” → ”toisensa jälkeen”.</span></li>
+<li><span class="nr n4">4</span><span><b>Viittaus lisätään.</b> V2:ssa riensi <i>hänen</i> ohitseen, V1:ssä vain ohitseen.</span></li></ol>
+
+<h2>2 · Sama kohta, monta mittaria</h2>
+<p class="sub">Jokainen muutos näkyy useassa mittarissa (vaakarivi), ja jokainen mittari reagoi useaan muutokseen (pystysarake). Taulukossa vain muutama esimerkki!  ✓ = muutos voi vaikuttaa mittarin lukuun.</p>
+<table class="mx"><thead><tr><th>Mittari</th><th><span class="nr n1">1</span></th><th><span class="nr n2">2</span></th><th><span class="nr n3">3</span></th><th><span class="nr n4">4</span></th><th>Reagoi muutoksiin</th></tr></thead><tbody><tr><th scope="row">Sanojen ja merkkien määrä</th><td class="d"><span class="dot k1" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k2" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k3" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k4" role="img" aria-label="vaikuttaa"></span></td><td class="cnt"><b>4</b> / 4</td></tr><tr><th scope="row">Virkkeiden määrä</th><td class="d"><span class="dot off" role="img" aria-label="ei vaikuta"></span></td><td class="d"><span class="dot k2" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot off" role="img" aria-label="ei vaikuta"></span></td><td class="d"><span class="dot off" role="img" aria-label="ei vaikuta"></span></td><td class="cnt"><b>1</b> / 4</td></tr><tr><th scope="row">Verbimuodot <small>(partisiippi / persoonamuoto)</small></th><td class="d"><span class="dot k1" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot off" role="img" aria-label="ei vaikuta"></span></td><td class="d"><span class="dot off" role="img" aria-label="ei vaikuta"></span></td><td class="d"><span class="dot off" role="img" aria-label="ei vaikuta"></span></td><td class="cnt"><b>1</b> / 4</td></tr><tr><th scope="row">Sanaketjut <small>(Jaccard)</small></th><td class="d"><span class="dot k1" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k2" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k3" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k4" role="img" aria-label="vaikuttaa"></span></td><td class="cnt"><b>4</b> / 4</td></tr><tr><th scope="row">Sanamuotojen säilyminen <small>(retentio)</small></th><td class="d"><span class="dot k1" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k2" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k3" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot off" role="img" aria-label="ei vaikuta"></span></td><td class="cnt"><b>3</b> / 4</td></tr><tr><th scope="row">Muokkaustarve <small>(TER, Levenshtein)</small></th><td class="d"><span class="dot k1" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k2" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k3" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k4" role="img" aria-label="vaikuttaa"></span></td><td class="cnt"><b>4</b> / 4</td></tr><tr><th scope="row">Merkkitaso <small>(Levenshtein, samankaltaisuus)</small></th><td class="d"><span class="dot k1" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k2" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k3" role="img" aria-label="vaikuttaa"></span></td><td class="d"><span class="dot k4" role="img" aria-label="vaikuttaa"></span></td><td class="cnt"><b>4</b> / 4</td></tr><tr class="sum"><th scope="row">Mittareita, joihin muutos voi vaikuttaa</th><td class="d"><b>6</b> / 7</td><td class="d"><b>6</b> / 7</td><td class="d"><b>5</b> / 7</td><td class="d"><b>4</b> / 7</td><td></td></tr></tbody></table>
+
+<h2>3 · Koko teksti</h2>
+<p class="sub">Yksittäinen kohta kertoo vähän. Kiinnostavaa on, kuinka monta samanlaista muutosta tekstissä on yhteensä. Eri teksteissä korostuvat eri asiat, joten a) piirteitä voi valita "täsmätarkoituksessa", jos haluaa tarkatsella jotain tiettyä muutostyyppiä (esim. viittaussuhteiden tai sivulauseiden tarkastelua), tai b) tekstiä voi mitata monelta kannalta ja katsoa, mikä siinä muuttuu ja miten se näkyy lähiluvussa. Käännösten kohdalla on hyödyllistä ottaa vertailuun myös alku/lähtötekstin piirteitä (esim. toisteisuutta). Alla on kaksi yksinkertaista näkymää lyhyeen esimerkkitekstiin.</p>
+<div class="two"><div class="bars"><h3>Viittaus ja omistus</h3><div class="leg"><i class="v1"></i>V1 <i class="v2"></i>V2</div><div class="br"><div class="bl">Henkilöpronomini <i>hän</i> (kaikki muodot)</div><div class="bt"><b class="bar v1" style="width:87.5%"></b><em>21</em></div><div class="bt"><b class="bar v2" style="width:75.0%"></b><em>18 <small>(−3)</small></em></div></div><div class="br"><div class="bl">Osoittava <i>tämä, tämän, tätä</i></div><div class="bt"><b class="bar v1" style="width:29.2%"></b><em>7</em></div><div class="bt"><b class="bar v2" style="width:8.3%"></b><em>2 <small>(−5)</small></em></div></div><div class="br"><div class="bl">Nimi <i>Kassandra</i></div><div class="bt"><b class="bar v1" style="width:33.3%"></b><em>8</em></div><div class="bt"><b class="bar v2" style="width:37.5%"></b><em>9 <small>(+1)</small></em></div></div><div class="br"><div class="bl">Nimi <i>Maija</i> (kaikki muodot)</div><div class="bt"><b class="bar v1" style="width:66.7%"></b><em>16</em></div><div class="bt"><b class="bar v2" style="width:70.8%"></b><em>17 <small>(+1)</small></em></div></div></div><div class="bars"><h3>Lauserakenne</h3><div class="leg"><i class="v1"></i>V1 <i class="v2"></i>V2</div><div class="br"><div class="bl">Virkkeet</div><div class="bt"><b class="bar v1" style="width:81.7%"></b><em>49</em></div><div class="bt"><b class="bar v2" style="width:95.0%"></b><em>57 <small>(+8)</small></em></div></div><div class="br"><div class="bl">Pilkut</div><div class="bt"><b class="bar v1" style="width:96.7%"></b><em>58</em></div><div class="bt"><b class="bar v2" style="width:88.3%"></b><em>53 <small>(−5)</small></em></div></div><div class="br"><div class="bl">Sana <i>ja</i></div><div class="bt"><b class="bar v1" style="width:46.7%"></b><em>28</em></div><div class="bt"><b class="bar v2" style="width:40.0%"></b><em>24 <small>(−4)</small></em></div></div><div class="br"><div class="bl">Sivulauseen aloittavia sanoja<sup>*</sup></div><div class="bt"><b class="bar v1" style="width:31.7%"></b><em>19</em></div><div class="bt"><b class="bar v2" style="width:30.0%"></b><em>18 <small>(−1)</small></em></div></div></div></div>
+<p class="note">Vertailulukuja saadaan yksinkertaisilla sanalaskuilla, jäsentimillä ja pitemmillä laskukaavoilla, joilla voidaan suhteuttaa jonkin ilmiön tai sen muutoksen määrää koko tekstissä. Mittareita on hyvin paljon tekstin eri tasoille: osa kertoo pikkutarkasti tekstin piirteistä, osalla päästääön "nousemaan" rakenteiden tasolle. Mittareita voidaan "räätälöidä", ja jokainen mittari vaatii tekstin ymmärrystä ja tulkintaa. <sup></sup>Kielioppipiirteet, kuten partisiippimuodot tai omistusliitteet, voidaan laskea samaan tapaan jäsentimellä.</p>
+
+<h2>4 · Yksittäisiä mittareitä </h2>
+<p class="sub">Kielentutkimuksen vakiomittareita. Ne kuvaavat samaa muutosta eri kulmista. Luvut ovat koko tekstin V1 → V2. </p>
+<table class="fam"><tbody>
+<tr><td>Määrät</td><td>Kuinka pitkä teksti on?</td><td>Sanat 586 → 580 · merkit 4 477 → 4 457 · virkkeet 49 → 57</td></tr>
+<tr><td>Sanasto ja tyyli</td><td>Kuinka vaihtelevaa sanasto on, ja kuinka paljon yleisten sanojen käyttö eroaa?</td><td>MATTR-50 0,909 → 0,915 · Burrows’ Delta 0,404 (pienempi = lähempänä)</td></tr>
+<tr><td>Säilyminen</td><td>Kuinka suuri osa V1:n sanoista ja sanapareista on V2:ssa?</td><td>Sanamuodot 77,9 % · perusmuodot 84,6 % · perusmuotoparit 55,5 %</td></tr>
+<tr><td>Sanaketjut</td><td>Kuinka paljon peräkkäisiä sanoja on yhteisiä?</td><td>Jaccard 2-grammit 0,346 · 3-grammit 0,244 (0 = ei yhteisiä, 1 = samat)</td></tr>
+<tr><td>Muokkaustarve</td><td>Montako lisäystä, poistoa, korvausta tai siirtoa tarvitaan V1:stä V2:een?</td><td>TER 35,2 % · sanatason Levenshtein 212 · token-Levenshtein 235</td></tr>
+<tr><td>Merkit</td><td>Kuinka paljon yksittäisiä merkkejä on muuttunut?</td><td>Merkkitason Levenshtein 1 136 · samankaltaisuus 0,746 (1 = identtiset)</td></tr>
+<tr><td>Kielioppimuodot</td><td>Kuinka paljon on esimerkiksi partisiippi- tai persoonamuotoisia verbejä?</td><td>Lasketaan jäsentimellä; esim. tässä vain kohdassa 1 mittarin tuloksena olisi: partisiippi 1 → 0, persoonamuoto 0 → 1</td></tr>
+</tbody></table>
+
+<p class="end">Tarkemmin mittareita on käsitelty esimerkein toisaalla.</p>
+<footer>Waldemar Bonsels, <i>Maija-Mehiläisen ihmeelliset seikkailut</i> (1919), suom. Hannes Salovaara, Project Gutenberg 73794 (V1). Mittariluvut: analyysikooste. Merkkien ja virkkeiden luvut ovat koosteen esimerkkilukuja. Tämän projektimuistion laadinnassa on käytetty apuna generatiivista tekoälyä (Claude Sonnet 5.5 11/2026)</footer>
+</main></body></html>
