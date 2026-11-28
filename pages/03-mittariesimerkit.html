@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html lang="fi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>Kun teksti muuttuu — mittarit näkyviksi | V1 → V2 · v10</title>
+<style>
+:root{--bg:#f7f7f4;--ink:#192629;--muted:#52666c;--line:#d8e0df;--white:#fff;
+--cut:#ab4435;--cutbg:#fcece7;--add:#125f9b;--addbg:#e6f2fc;--keep:#226e4f;--keepbg:#e6f5ec;--move:#633cb5;--movebg:#eee9fa;--morph:#936009;--morphbg:#fff0cb;--punct:#aa3b69;--punctbg:#fce8f0;--div:#097e7a;--divbg:#dcf4f1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif}
+main{max-width:1150px;margin:0 auto;padding:26px 26px 86px}
+a{color:#145c7e}a:hover{text-decoration-thickness:2px}
+.hero{border:1px solid #b9cece;border-radius:24px;background:#133940;color:#fff;padding:34px 38px 30px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;width:490px;height:490px;border-radius:50%;background:radial-gradient(circle,#48b69a34,transparent 70%);right:-140px;top:-180px}
+.kicker{font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#97d7cb}
+h1{font-size:clamp(34px,5.3vw,61px);letter-spacing:-.045em;line-height:1.04;margin:10px 0 16px;max-width:800px;font-weight:840}
+.hero p{max-width:700px;color:#e1eef0;font-size:18px;margin:0 0 22px}
+.versionline{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;position:relative}
+.vers{background:#ffffff13;border:1px solid #ffffff32;padding:11px 16px;border-radius:12px;min-width:200px;flex:1}
+.vers b{display:block;font-size:16px}.vers small{color:#c7dbdd}.vers.v1{border-left:5px solid #f3b57c}.vers.v2{border-left:5px solid #9ec9ee}
+.glyph-arrow{font-size:26px;font-weight:900;align-self:center;color:#d8ecdf}
+.reading{display:flex;gap:14px;flex-wrap:wrap;background:#fff;padding:15px 19px;border:1px solid var(--line);border-radius:16px;margin:16px 0 12px;align-items:center;font-size:14px}
+.reading strong{margin-right:6px}.legend{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#34474c;font-weight:650}
+.swatch{width:13px;height:13px;display:inline-block;border-radius:4px;border:1px solid #00000013;flex:none}
+.swatch.cut{background:var(--cutbg);border-color:var(--cut)}.swatch.add{background:var(--addbg);border-color:var(--add)}.swatch.keep{background:var(--keepbg);border-color:var(--keep)}.swatch.move{background:var(--movebg);border-color:var(--move)}.swatch.punct{background:var(--punctbg);border-color:var(--punct)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 25px}nav a{text-decoration:none;font-size:12px;font-weight:750;color:#33525a;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px}nav a:hover{border-color:#488898;background:#f0f9f9}
+h2{font-size:clamp(24px,3vw,31px);letter-spacing:-.025em;margin:31px 0 14px}.thin{font-weight:450;color:var(--muted);font-size:15px}
+.case{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px 28px 26px;margin:0 0 22px;box-shadow:0 8px 27px #1c3d3c0b;scroll-margin-top:20px}
+.casehead{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.case-no{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:13px;background:#173f45;color:#fff;font-weight:850;font-size:21px}
+.case h3{font-size:clamp(20px,2.6vw,26px);margin:0;line-height:1.19;letter-spacing:-.024em}.casehead small{font-size:12px;color:var(--muted);font-weight:650}
+.pair{display:grid;grid-template-columns:88px 1fr;gap:10px 14px;align-items:start;border:1px solid #e3e8e6;border-radius:15px;background:#fbfcfb;padding:15px;margin:12px 0 18px}
+.ver{font-size:12px;font-weight:850;letter-spacing:.02em;padding:10px 8px;border-radius:8px;text-align:center}
+.ver.old{background:#ffe9e3;color:#973f32}.ver.new{background:#e7f1fc;color:#144e83}
+.quotation{font:20px/1.8 Georgia,'Times New Roman',serif;letter-spacing:.002em;overflow-wrap:anywhere;align-self:center}
+.quotation mark{background:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:4px;padding:2px 4px;margin:0 -2px;font-weight:650}
+mark.cut{background:var(--cutbg);color:#943528;box-shadow:inset 0 -3px 0 #c66454}
+mark.add{background:var(--addbg);color:#124e7e;box-shadow:inset 0 -3px 0 #619ece}
+mark.keep{background:var(--keepbg);color:#195d40;box-shadow:inset 0 -3px 0 #6aaf85}
+mark.move{background:var(--movebg);color:#5c319d;box-shadow:inset 0 -3px 0 #b39bdf}
+mark.morph{background:var(--morphbg);color:#78500a;box-shadow:inset 0 -3px 0 #dfb652}
+mark.punct{background:var(--punctbg);color:#902d56;box-shadow:inset 0 -3px 0 #d77da4}
+mark.div{background:var(--divbg);color:#066967;box-shadow:inset 0 -3px 0 #5eafac}
+.measure{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.what{display:flex;align-items:baseline;gap:9px;padding:10px 13px;background:#f2f7f7;border:1px solid #e0eaea;border-radius:10px;font-size:14px;flex:1 1 290px}
+.what strong{font-size:13px;letter-spacing:.005em;white-space:nowrap}
+.what em{font-style:normal;color:#42585c;font-size:13px}
+.direct{padding:12px 15px;background:#f7faf9;border-left:4px solid #78979b;margin-top:12px;border-radius:0 10px 10px 0;font-size:14px}
+.direct b{color:#243d40}.tone-purple{border-left-color:var(--move)}.tone-blue{border-left-color:var(--add)}.tone-amber{border-left-color:var(--morph)}.tone-teal{border-left-color:var(--div)}
+.subunit{font-size:11px;letter-spacing:.12em;color:#587078;text-transform:uppercase;font-weight:850;margin:19px 0 8px}
+.shift-grid{max-width:780px;margin:8px auto 0;background:#f7f5fc;border:1px solid #e4dcf3;border-radius:18px;padding:14px 18px 12px}
+.shift-caption{font-size:12px;font-weight:800;letter-spacing:.06em;color:#64429d;margin:0 0 8px}
+.shift-words{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.shift-word{text-align:center;padding:9px 5px;background:#fff;border:1px solid #d5c7f0;border-radius:9px;font:700 clamp(15px,2.4vw,19px)/1.2 Georgia,serif;color:#50367f}
+.shift-word.active{background:#e8dcfc;border:2px solid #744cbe}
+.shift-grid svg{width:100%;height:84px;display:block;margin:2px 0}
+.shift-end{display:flex;gap:7px;align-items:center;justify-content:center;color:#5d4197;font-size:12px;font-weight:700;margin-top:10px;text-align:center}
+.windowcolumns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.window{border:1px solid var(--line);padding:14px;border-radius:13px;background:#fff}
+.window h4{margin:0 0 9px;font-size:14px}.pillrow{display:flex;gap:7px;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:8px;border:1px solid #dce5e3;padding:7px 9px;font:700 13px/1.3 system-ui,sans-serif;background:#f7faf9}
+.pill.old{background:var(--cutbg);border-color:#d8a298;color:#893f33}.pill.new{background:var(--addbg);border-color:#9dc4e4;color:#165987}.pill.stay{background:var(--keepbg);border-color:#acd7b9;color:#216647}.pill.purple{background:var(--movebg);border-color:#bfa9e4;color:#583c91}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.ngramcol{border-radius:12px;padding:12px 13px;background:#fafbf9;border:1px solid var(--line)}
+.ngramcol strong{display:block;font-size:13px;margin-bottom:8px}
+.mini-head{font-size:11px;color:#6c7478;letter-spacing:.07em;font-weight:800;text-transform:uppercase;margin:8px 0 4px}
+.fine{font-size:12px;color:var(--muted);margin:9px 0 0;line-height:1.48}
+.retain{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.retain-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfc}
+.retain-item b{font-size:13px;display:block}.retain-item .mini-pair{font:700 14px/1.4 Georgia,serif;margin:8px 0}.retain-item p{font-size:12px;margin:0;color:var(--muted)}
+.minicompare{display:grid;grid-template-columns:1fr auto 1fr;gap:11px;align-items:center;background:#fcfbfd;padding:15px;border:1px solid #e5e1e9;border-radius:12px;margin:13px 0}
+.minicompare .side{padding:12px;text-align:center;border:1px solid var(--line);border-radius:9px;font:700 18px Georgia,serif}.minicompare .arr{font-size:24px;color:var(--move)}
+.threshold{display:flex;align-items:center;gap:13px;margin:13px 0 8px}
+.windowbar{height:15px;border-radius:999px;background:#e1e5e4;overflow:hidden;display:flex;flex:1}
+.windowbar span{height:100%;display:block;background:#188c7f}
+.windowbar span.repeat{background:#b0c3c1}
+.num{font-size:20px;font-weight:850;color:#147a70;min-width:135px;text-align:right;white-space:nowrap}
+.road{display:flex;gap:10px;align-items:center;margin:14px 0}.road .lane{padding:13px 18px;border-radius:11px;font-weight:850;text-align:center;flex:1}.road .lane.old{background:var(--cutbg);color:#9a483b}.road .lane.new{background:var(--addbg);color:#13548d}.road .way{font-size:26px;color:#68848a;font-weight:850}
+.structure-note{border:1px dashed #b2c5c7;padding:12px 14px;border-radius:11px;margin:12px 0;font-size:13px;color:#46616a}
+.metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.mini-metric{border:1px solid #dde6e3;border-radius:13px;background:#fafcfc;padding:11px 12px}.mini-metric b{display:block;font-size:14px}.mini-metric span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.atlas{position:relative;display:grid;grid-template-columns:minmax(165px,1fr) minmax(380px,2.65fr) minmax(165px,1fr);gap:13px;border-radius:20px;background:#f6f9f7;border:1px solid #dce5e3;padding:18px 12px;min-height:520px;margin:18px 0;isolation:isolate}
+.atlas-side{display:flex;flex-direction:column;justify-content:space-around;gap:15px;position:relative;z-index:4}
+.callout{background:#fff;border:2px solid var(--call);border-radius:13px;padding:11px 11px 12px;line-height:1.27;box-shadow:0 5px 16px #2039370e;cursor:default}
+.callout strong{font-size:13px;display:block;color:var(--call);margin-bottom:4px}
+.callout span{font-size:12px;color:#40575c;display:block}
+.atlas-center{align-self:center;z-index:2;background:#fff;border:2px solid #d7e4df;border-radius:16px;padding:20px 16px;min-height:310px;display:flex;flex-direction:column;justify-content:center}
+.atlas-center .pair{display:block;border:0;padding:0;background:transparent;margin:0}
+.atlas-center .ver{margin-bottom:10px;text-align:left;width:max-content;padding:6px 10px}
+.atlas-center .quotation{line-height:1.95;font-size:21px}
+.atlas-center .atlas-divider{border-top:1px dashed #b5c8c8;margin:17px 0}
+.atlas-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.target-index{font:800 10px/1 system-ui,sans-serif;border-radius:999px;background:#fff;border:1px solid currentColor;padding:2px 4px;display:inline-block;margin-left:1px;vertical-align:super;white-space:nowrap}
+.overall{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.overall>div{background:#f2f7f5;border:1px dashed #7caaa0;border-radius:13px;padding:12px;font-size:12px}
+.overall b{display:block;font-size:13px;margin-bottom:4px}.overall p{margin:0;color:#4f6267}
+.results-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;margin:25px 0 0;overflow:hidden}
+.results-wrap summary{font-weight:830;font-size:18px;padding:19px 22px;cursor:pointer;background:#e9f2f1;list-style:none}
+.results-wrap summary::before{content:'＋';display:inline-block;font-size:19px;margin-right:12px}
+.results-wrap[open] summary::before{content:'−'}
+.resultcontent{padding:18px 22px 24px}.resultcontent h3{font-size:17px;margin:20px 0 9px}.resultcontent p{font-size:13px;color:var(--muted)}
+.tablewrap{width:100%;overflow-x:auto;border:1px solid #dce5e2;border-radius:11px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:670px}th{text-align:left;font-size:12px;background:#f0f5f3;color:#2c5155;border-bottom:1px solid #cfdcd8;padding:10px 12px}td{padding:10px 12px;border-top:1px solid #e6eae7;vertical-align:top}tr:nth-child(even) td{background:#fbfcfb}td b{font-size:14px}
+.caution{background:#fff7dc;border:1px solid #e5c777;color:#594818;border-radius:12px;padding:11px 14px;font-size:13px;margin:13px 0 18px}
+.footer{font-size:12px;line-height:1.5;color:#5d7172;border-top:1px solid var(--line);margin:30px 0 0;padding-top:18px}
+@media(max-width:850px){main{padding:16px 15px 70px}.hero{padding:28px}.retain,.metricrow{grid-template-columns:1fr 1fr}.atlas{grid-template-columns:1fr}.atlas-side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.atlas-links{display:none}.atlas-center{grid-row:1}.callout{cursor:default}}
+@media(max-width:620px){.hero{padding:24px 21px}.hero p{font-size:16px}.glyph-arrow{align-self:center}.case{padding:17px 14px 21px}.pair{grid-template-columns:1fr;gap:6px;padding:11px}.ver{width:max-content}.quotation{font-size:18px;line-height:1.75}.windowcolumns,.ngrid,.retain,.metricrow,.overall{grid-template-columns:1fr}.atlas-side{grid-template-columns:1fr 1fr}.atlas-center{padding:15px}.atlas-center .quotation{font-size:18px}.num{min-width:105px;font-size:16px}.reading{gap:9px}}
+@media(max-width:430px){.atlas-side{grid-template-columns:1fr}.shift-grid{padding:12px 9px}.shift-word{font-size:14px}.callout{padding:9px}.versionline{display:grid;grid-template-columns:1fr}.glyph-arrow{text-align:center}.road{gap:4px}.road .lane{font-size:12px;padding:10px}}
+@media print{body{background:#fff}main{padding:0}.hero,.case,.results-wrap{box-shadow:none;break-inside:avoid}.atlas-links{display:none}nav{display:none}.results-wrap summary{background:#fff}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* V4: report metric names adjacent to the change, without mistaking examples for reported edit alignments. */
+.metricchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.metricchip{border:1px solid #cbdcdd;border-radius:7px;padding:4px 6px;background:#f2f8f7;color:#244d54;font:800 10.5px/1.2 system-ui,sans-serif;letter-spacing:.012em}
+.callout .metricchip{border-color:var(--call);background:#fff;color:var(--call)}
+.callout strong{font-size:15px;line-height:1.2}
+.callout span{font-size:13px;line-height:1.38}
+.callout .role{margin-top:9px;text-transform:uppercase;letter-spacing:.07em;color:#617175;font:800 10px/1.3 system-ui,sans-serif}
+.signal-label{margin-top:15px;color:#385c62;font:850 11px/1.3 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.signal-strip{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.signal-strip .metricchip{background:#fff;border-color:#a7c5c8;font-size:12px;padding:7px 9px}
+.shift-explainer{border:2px solid #b8a4e3;background:#f8f5fd;border-radius:18px;padding:18px;margin:18px 0}
+.shift-explainer h4{font-size:16px;margin:0 0 12px;color:#523b83}
+.move-rows{max-width:720px;margin:auto;display:grid;grid-template-columns:60px 1fr;gap:8px;align-items:center}
+.move-rows .steps-label{text-align:right;font-size:12px;font-weight:850;color:#5e4b81}
+.move-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.move-tile{background:#fff;border:2px solid #d3cbe1;border-radius:11px;padding:11px 6px;text-align:center;font:700 clamp(14px,2.2vw,19px)/1.1 Georgia,serif;color:#54606a}
+.move-tile.moving{border:3px solid #764dbe;background:#eadffc;color:#4c2d84;box-shadow:0 4px 0 #b39ee0}
+.move-bridge{grid-column:2;text-align:center;color:#5e419e;position:relative;padding:6px 0 3px;font-size:14px;font-weight:800}
+.move-bridge svg{display:block;margin:0 auto 1px;width:min(95%,340px);height:43px}
+.algorithms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.algorithm{background:#fff;border:1px solid #dcd4ec;border-radius:12px;padding:12px 15px;font-size:13px}
+.algorithm b{display:block;font-size:14px;color:#593797;margin-bottom:6px}
+.algorithm p{margin:0;color:#4b5d62}
+.algorithm .count{display:inline-block;background:#eee5fd;border-radius:7px;padding:3px 7px;font:850 15px/1.1 system-ui,sans-serif;margin-right:5px;color:#5a3998}
+.small-accuracy{font-size:12px;color:#5b6f73;margin:12px 0 0}
+.atlas .callout{padding:13px 13px 15px}
+.atlas{grid-template-columns:minmax(195px,1.1fr) minmax(400px,2.65fr) minmax(195px,1.1fr);min-height:540px;gap:14px}
+.atlas-side{justify-content:space-evenly}
+.atlas-center .quotation{font-size:20px}
+.gramrange{border-bottom:3px solid #0a8e88;border-radius:5px;background:#e7f8f4;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.atlas-hint{font-size:12px;color:#557077;margin:6px 0 12px}
+.scopebox{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.scopebox>div{border:1px solid #c9ddda;border-top:4px solid #138279;border-radius:11px;padding:11px;background:#f7fbfa;font-size:12px}
+.scopebox b{display:block;color:#22645e;font-size:13px;margin-bottom:3px}
+.metric-examples{margin-top:30px;border-top:2px solid #c2dbd7;padding-top:20px}
+.metric-examples h3{margin:0 0 8px;font-size:21px}
+.metric-examples .subintro{font-size:13px;color:#52676b;margin-bottom:14px}
+.exampletable{min-width:750px}
+.exampletable th:nth-child(1){width:24%}
+.exampletable th:nth-child(2){width:51%}
+.exampletable th:nth-child(3){width:25%}
+.exampletable td{padding:14px 12px}
+.exampletable tbody tr:nth-child(even) td{background:#fbfcfc}
+.exampletable .group-row td{background:#e9f0ef!important;color:#28515a;font-weight:850;font-size:13px;letter-spacing:.02em;padding:10px 12px}
+.microline{display:grid;grid-template-columns:57px 1fr;gap:7px;align-items:baseline;margin-bottom:6px}
+.microline:last-child{margin-bottom:0}
+.microver{font:850 11px/1.3 system-ui,sans-serif;border-radius:7px;padding:5px;text-align:center}
+.microver.old{background:#ffe5df;color:#8e3529}.microver.new{background:#e3f0fd;color:#10518b}
+.microphrase{font:17px/1.55 Georgia,'Times New Roman',serif;overflow-wrap:anywhere}
+.microphrase mark{background:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 3px;margin:0 -2px;border-radius:3px}
+.microphrase mark.cut{background:var(--cutbg);color:var(--cut);box-shadow:inset 0 -3px #cf7f74}
+.microphrase mark.add{background:var(--addbg);color:var(--add);box-shadow:inset 0 -3px #78add4}
+.microphrase mark.keep{background:var(--keepbg);color:var(--keep);box-shadow:inset 0 -3px #88b99b}
+.microphrase mark.move{background:var(--movebg);color:var(--move);box-shadow:inset 0 -3px #ad8edc}
+.microphrase mark.morph{background:var(--morphbg);color:var(--morph);box-shadow:inset 0 -3px #d2ac57}
+.microphrase mark.punct{background:var(--punctbg);color:var(--punct);box-shadow:inset 0 -3px #df83ad}
+.microphrase mark.div{background:var(--divbg);color:var(--div);box-shadow:inset 0 -3px #6fb7ae}
+.explain-cell{font-size:12px;color:#475f66;line-height:1.45}
+.explain-cell b{font-size:13px;color:#233c43}
+.explain-cell .microtag{display:inline-block;margin-top:5px;font:850 10px system-ui,sans-serif;border-radius:6px;background:#eef6f4;color:#266d65;padding:4px 6px}
+.explain-cell .microtag.indirect{background:#fff3dd;color:#96612c}
+@media(max-width:1060px){.atlas{grid-template-columns:1fr;min-height:0}.atlas-center{grid-row:1}.atlas-side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.atlas-links{display:none}}
+@media(max-width:620px){.algorithms,.scopebox{grid-template-columns:1fr}.move-rows{grid-template-columns:45px 1fr}.move-rows .steps-label{font-size:11px}.move-tile{padding:12px 3px;font-size:15px}.atlas-side{grid-template-columns:1fr 1fr}.atlas-center .quotation{font-size:18px}.exampletable{min-width:710px}.microphrase{font-size:16px}}
+@media(max-width:430px){.atlas-side{grid-template-columns:1fr}}
+
+.first-atlas{margin:26px 0 24px}
+.first-atlas>h2{font-size:clamp(23px,3.4vw,35px);line-height:1.18;margin:0 0 15px;color:#173f45;letter-spacing:-.026em}
+.first-atlas>.case{margin:0}
+.color-results-table-wrap{margin-bottom:16px}
+.augmented-results{min-width:1120px;table-layout:fixed}
+.augmented-results th:nth-child(1){width:17%}
+.augmented-results th:nth-child(2){width:17%}
+.augmented-results th:nth-child(3){width:26%}
+.augmented-results th:nth-child(4){width:40%}
+.augmented-results td:last-child{background:#f7fbfa;border-left:2px solid #bed6d2;padding:13px 12px}
+.augmented-results td:last-child .microphrase{font-size:14px;line-height:1.55}
+.augmented-results mark{padding:1px 3px;border-radius:4px}
+.augmented-results .microline{grid-template-columns:54px 1fr}
+.local-diff-caveat{display:block;color:#52676b;font-size:11px;margin:7px 0 0}
+.inline-note{font-size:12px;font-weight:750;color:#633cb5;margin:12px 0 7px}
+.supplement-intro{margin:4px 0 14px}
+#esimerkit{margin-top:32px}
+@media(max-width:620px){.augmented-results{min-width:1030px}.first-atlas>h2{font-size:24px}}
+
+/* V6: numerot luetaan väridiffin välittömässä yhteydessä. */
+.metric-key{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0 20px;padding:12px 15px;border:1px solid #bad5d1;background:#f1f8f6;border-radius:11px;font-size:12px}
+.metric-key b{font-size:13px;color:#244b4b;margin-right:3px}
+.keypart{border-radius:7px;padding:5px 8px;background:#fff;border:1px solid #d0e2dd;font-weight:750;color:#39595c}
+.meaning{margin-top:10px;display:flex;gap:7px 10px;align-items:flex-start;flex-wrap:wrap;padding:10px 11px;background:#f2f8f7;border:1px solid #d4e6e3;border-radius:9px;color:#34545a;font:12px/1.42 system-ui,sans-serif}
+.meaning .tendency{display:inline-block;white-space:nowrap;font:850 11px/1.3 system-ui,sans-serif;padding:5px 7px;border-radius:6px;letter-spacing:.01em;color:#155c55;background:#e1f3ee;border:1px solid #9ed2c4}
+.meaning.distance{background:#fff7f3;border-color:#eadad1}.meaning.distance .tendency{background:#fbe7df;color:#8b4838;border-color:#e6b6a8}
+.meaning.profile{background:#f7f3fb;border-color:#dfd4ee}.meaning.profile .tendency{background:#ede4fa;color:#644391;border-color:#c8b5e4}
+.meaning.neutral{background:#f5f7f8;border-color:#dae3e6}.meaning.neutral .tendency{background:#e9eff1;color:#385963;border-color:#c6d7df}
+.meaning>span:last-child{flex:1 1 195px}
+.direction-note{padding:11px 14px;margin:13px 0;background:#f4faf8;border:1px solid #c5e0da;border-left:4px solid #178478;border-radius:7px 10px 10px 7px;color:#2c555a;font-size:13px;line-height:1.48}
+.direction-note.distance{background:#fff8f4;border-color:#ead4ca;border-left-color:#c87558}
+.direction-note.profile{background:#faf7fe;border-color:#e0d8ed;border-left-color:#8562bb}
+.direction-note b{color:#254a4d}
+.direction-note .direction{font-weight:850;color:#116b61}
+.direction-note.distance .direction{color:#985340}
+.direction-note.profile .direction{color:#67439d}
+.metric-compass{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.metric-compass span{padding:7px 10px;border:1px solid #cfe1dc;background:#f5faf8;border-radius:9px;font-size:12px;color:#315657}
+.metric-compass b{color:#1b645e}
+@media(max-width:620px){.meaning{font-size:12px}.metric-key{align-items:flex-start}}
+
+
+/* V7: vain täydentävä väridiff-taulukko mukautuu, ilman vaakavieritystä. */
+.color-results-table-wrap{overflow-x:visible;max-width:100%;border:0}
+.color-results-table-wrap .augmented-results{min-width:0;width:100%;max-width:100%;table-layout:fixed;border:1px solid #dce5e2}
+.color-results-table-wrap .augmented-results th:nth-child(1){width:15%}
+.color-results-table-wrap .augmented-results th:nth-child(2){width:15%}
+.color-results-table-wrap .augmented-results th:nth-child(3){width:23%}
+.color-results-table-wrap .augmented-results th:nth-child(4){width:47%}
+.color-results-table-wrap .augmented-results th,
+.color-results-table-wrap .augmented-results td{min-width:0;overflow-wrap:anywhere;word-break:normal;hyphens:auto;padding:10px 9px}
+.color-results-table-wrap .augmented-results td:last-child{padding:11px}
+.color-results-table-wrap .microline{grid-template-columns:54px minmax(0,1fr);min-width:0;width:100%}
+.color-results-table-wrap .microphrase{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.color-results-table-wrap .meaning{display:block;margin-top:9px;padding:8px 10px;overflow-wrap:break-word}
+.color-results-table-wrap .meaning .tendency{display:inline-block;white-space:normal;margin:0 0 6px}
+.color-results-table-wrap .meaning > span:last-child{display:block;min-width:0}
+.color-results-table-wrap mark{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media(max-width:1050px){
+  .color-results-table-wrap .augmented-results,
+  .color-results-table-wrap .augmented-results tbody{display:block;width:100%;min-width:0}
+  .color-results-table-wrap .augmented-results thead{display:none}
+  .color-results-table-wrap .augmented-results tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;margin:0 0 12px;border:1px solid #d4e4e0;border-radius:12px;overflow:hidden;background:#fff}
+  .color-results-table-wrap .augmented-results tbody td{display:block;min-width:0;width:auto;overflow-wrap:anywhere;border:0;padding:10px 12px;background:#fff}
+  .color-results-table-wrap .augmented-results tbody td:nth-child(1),
+  .color-results-table-wrap .augmented-results tbody td:nth-child(2){background:#edf6f3}
+  .color-results-table-wrap .augmented-results tbody td:nth-child(3){grid-column:1/-1;border-top:1px solid #dce9e6}
+  .color-results-table-wrap .augmented-results tbody td:nth-child(4){grid-column:1/-1;border-left:0;border-top:1px solid #bed6d2;background:#f7fbfa;padding:12px}
+  .color-results-table-wrap .augmented-results tbody td::before{content:attr(data-label);display:block;margin-bottom:5px;color:#526f6b;font:800 10px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.045em}
+  .color-results-table-wrap .augmented-results td:first-child b{font-size:14px}
+}
+@media(max-width:580px){
+  .color-results-table-wrap .augmented-results tbody tr{grid-template-columns:minmax(0,1fr)}
+  .color-results-table-wrap .augmented-results tbody td{grid-column:1/-1}
+  .color-results-table-wrap .augmented-results tbody td:nth-child(2){border-top:1px solid #dce9e6}
+  .color-results-table-wrap .microphrase{font-size:14px}
+}
+@media print{
+  .color-results-table-wrap .augmented-results tbody tr{break-inside:avoid}
+}
+
+/* V8: selkeät Jaccard-suunnat, aito MATTR-toiston väheneminen ja lyhyt mittarihaku. */
+.jaccard-key{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.jaccard-key span{flex:1 1 220px;display:block;padding:8px 10px;background:#eef8f5;border:1px solid #bfddd3;border-radius:9px;font-size:12px;line-height:1.4;color:#2b5753}
+.jaccard-key b{color:#136653}
+.mattr-repeat{display:flex;gap:7px 13px;align-items:center;flex-wrap:wrap;margin:14px 0 3px;padding:12px 13px;background:#e5f6f3;border:1px solid #a7dacf;border-radius:12px;color:#165d55;font-size:14px}
+.mattr-repeat b{font-size:14px}.mattr-repeat small{display:block;flex-basis:100%;color:#36766d}
+.metric-map{background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px 25px 27px;margin:28px 0 32px}
+.metric-map h2{margin:0 0 8px}.metric-map-intro{margin:0 0 19px;color:#587078;font-size:14px}
+.metric-ladder{display:grid;gap:12px}
+.metric-level{display:grid;grid-template-columns:minmax(195px,.68fr) minmax(0,2fr);gap:14px;border:1px solid #d6e4df;background:#fcfdfc;border-radius:14px;padding:13px 16px}
+.metric-level-title{display:flex;gap:10px;align-items:flex-start}.metric-stage{flex:none;width:34px;height:34px;display:grid;place-items:center;background:#153f43;border-radius:11px;color:#fff;font-weight:850;font-size:13px}
+.metric-level h3{margin:3px 0 0;font-size:16px;line-height:1.23;color:#204c4d}
+.metric-defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.metric-def{display:flex;gap:5px;flex-direction:column;border-bottom:1px solid #e5efeb;padding:4px 0 7px;min-width:0}
+.metric-def b{font-size:13px;color:#1d4141;overflow-wrap:anywhere}.metric-def span{font-size:12px;color:#5a7075;line-height:1.4}
+.metric-map-foot{font-size:12px;color:#365e60;background:#eff7f5;border:1px solid #d0e4df;border-radius:10px;padding:10px 12px;margin:15px 0 0}
+@media(max-width:760px){.metric-level{grid-template-columns:1fr}.metric-defs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.metric-map{padding:15px}.metric-defs{grid-template-columns:1fr}}
+
+/* v9: uudet vertailu- ja mittariluettelo-osiot, ei muutoksia aiempiin osioihin */
+.new9-section{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px 28px;margin:24px 0;box-shadow:0 8px 27px #1c3d3c0b;scroll-margin-top:20px}
+.new9-section h2{margin:0 0 14px}.new9-section .v9-lead{font-size:14px;color:var(--muted);margin:0 0 15px}
+.new9-section .v9-grouphead{font-size:18px;margin:25px 0 9px;letter-spacing:-.01em}
+.new9-section .v9-grouphead small{font-size:13px;color:var(--muted)}
+.v9-table-wrap{width:100%;max-width:100%;min-width:0}
+.v9-compare,.v9-catalog{border-collapse:collapse;table-layout:fixed;width:100%;min-width:0;font-size:13px;line-height:1.4}
+.v9-compare th,.v9-compare td,.v9-catalog th,.v9-catalog td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;word-break:normal}
+.v9-compare th,.v9-catalog th{background:#eaf4f2;color:#225057;font-weight:800}
+.v9-compare th:first-child{width:23%}.v9-compare th:nth-child(2){width:38%}
+.v9-catalog th:first-child{width:29%}.v9-catalog th:nth-child(2){width:37%}
+.v9-catalog td code{color:#194f61;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;font-weight:650;white-space:normal;overflow-wrap:anywhere}
+.v9-catalog tbody tr:nth-child(even),.v9-compare tbody tr:nth-child(even){background:#f8fbfa}
+.v9-caveat{margin:17px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:640px){.v9-compare thead{display:none}.v9-compare tbody,.v9-compare tr,.v9-compare td{display:block}.v9-compare tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#f8fbfa}.v9-compare td{border:0;padding:2px 0}.v9-compare td:first-child{font-size:14px;margin-bottom:4px}.v9-compare td:nth-child(2)::before{content:'Trankit: ';font-weight:750;color:#386169}.v9-compare td:nth-child(3)::before{content:'Yhteys: ';font-weight:750;color:#386169}.new9-section{padding:18px 14px;border-radius:16px}.v9-compare,.v9-catalog{font-size:12px}.v9-compare th,.v9-compare td,.v9-catalog th,.v9-catalog td{padding:8px 6px}.v9-catalog th:first-child{width:36%}.v9-catalog th:nth-child(2){width:35%}.v9-compare th:first-child{width:29%}.v9-compare th:nth-child(2){width:35%}.v9-catalog td code{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="kicker">VISUAALINEN MITTARIOPAS · V1 → V2 -ESIMERKIT · V10</div>
+
+<h1>Kun teksti muuttuu, mitä mittari näkee?</h1>
+
+<p>
+Tekstiversioiden välisten muutosten tarkastelua harjoitusteksteillä omilla työkirjakoodeilla. Tarkastelun kohteena ovat kahden tekstiversion (V1 ja V2) väliset muutokset, sanaston ja rakenteiden säilyminen, editointietäisyys, tyylillinen samankaltaisuus ja sanaston monimuotoisuus. Laskennalliset mittarit voivat tukea  laadullista tekstianalyysiä. Tulosten tulkinta edellyttää tekstin lähilukua ja kontekstin ymmärtämistä. 
+
+<p>
+<strong>Varo!</strong> Keskeneräinen, AI-avusteisesti 
+koostettu projetimuistio. Aineisto on osin tarkistamatonta. Joissakin kohdissa on käytetty julkaistuja alkuperäistutkimuksia lähteinä, mutta tässä tiedostossa ei esitetä vertailukelpoisia tulkintoja tai tuloksia. Lyhyissä, havainnollistavissa mittarikuvauksissa voi olla kieliopillista epätarkkuutta; tarkista UD-tunnusten täsmälliset merkitykset alkuperäislähteistä tai virallisesta ajantasaisista dokumentaatioista (esim. https://universaldependencies.org/fi/, https://www.kielipankki.fi/tuki/korp-tdt/, https://blogs.helsinki.fi/fennistic-info/files/2020/12/2.-Sananmuodot-morfologia-morfosyntaksi.pdf#page=1)
+</p>
+
+<p>
+<strong>Liittyvä aineisto:</strong> 02-Text-Everything-v8.html, 
+jossa työversio mittarihakemistosta. 
+</p>
+
+</p>
+<div class="versionline">
+<div class="vers v1"><b>V1 · 1. versio</b><small>alkutilanne</small></div><div aria-hidden="true" class="glyph-arrow">→</div>
+<div class="vers v2"><b>V2 · 2. versio</b><small>editoitu lopputilanne</small></div>
+</div>
+</header>
+<div class="footer" style="margin:12px 0 16px;padding-top:12px">
+<strong>Aineisto:</strong> V1 = 1. versio, V2 = 2. versio.<br>
+SOURCE: Waldemar Bonsels: <i>The Adventures of Maya the Bee</i> (1922). Englanninnos Adele Szold Seltzer, runojen käännökset Arthur Guiterman. Project Gutenberg, e-kirja 22354.<br>
+V1: Waldemar Bonsels: <i>Maija-Mehiläisen ihmeelliset seikkailut</i> (1919). Lastenromaani. Suomentanut Hannes Salovaara. Porvoo: Werner Söderström Osakeyhtiö. Project Gutenberg, e-kirja 73794.<br>
+V2: editoitu katkelma.<br>
+<strong>Tulosten lähteet:</strong> 01-vaiheen analyysikooste, 02 Classic Burrows’ Delta, 04 Levenshtein ja Jaccard sekä 05 TER ja sanatason Levenshtein.<br>
+Paikalliset diff-kohdat ovat simuloituja tekstikatkelmia; väritys havainnollistaa muutostyyppiä, eivät laskentaohjelman raportoimaa automaattista kohdistusta.<br>
+</div>
+<div class="reading"><strong>Lukuvärit:</strong><span class="legend"><i class="swatch cut"></i>poistuu</span><span class="legend"><i class="swatch add"></i>tulee tilalle / lisätään</span><span class="legend"><i class="swatch move"></i>siirtyy</span><span class="legend"><i class="swatch keep"></i>säilyy</span><span class="legend"><i class="swatch punct"></i>välimerkki</span></div>
+<nav aria-label="Siirry esimerkkiin"><a href="#aloitus-otsikko">1 Yksi virkepari</a><a href="#tulokset">2 Alkuperäiset mittaustulokset</a><a href="#esimerkkitaulukko">3 Mittarit + väridiffit</a><a href="#mittarijarjestys">4 Mittarit: yleisestä yksityiskohtaan</a><a href="#shift">TER SHIFT</a><a href="#ngrams">Bigrammi / trigrammi</a><a href="#lemma">Retentio / lemma</a><a href="#lev">Levenshtein</a><a href="#mattr">MATTR</a><a href="#rakenne">Rakenne / Delta</a><a href="#trankit-vertailu">V1–V2 × Trankit</a><a href="#trankit-mittariluettelo">Nojonen · 155 mittaria</a></nav><section aria-labelledby="aloitus-otsikko" class="first-atlas"><h2 id="aloitus-otsikko">Yksi virkepari — mikä mittari huomaa minkäkin muutoksen?</h2><article class="case" id="yhteiskuva">
+<div class="casehead"><div class="case-no">1</div><div><h3>Muutokset ja niitä kuvaavat mittarit</h3><small>VÄRILLINEN NUOLI → MUUTTUNUT SANA → MITTARIN NIMI</small></div></div>
+<p class="atlas-hint">Lue ensin keskeltä V1 → V2. Sen jälkeen seuraa numerot, nuolet ja <b>mittaritunnukset</b> vastaavaan sanaan.</p>
+<div class="atlas" id="atlas">
+<div class="atlas-side left">
+<div class="callout" data-side="left" data-to="t-move" style="--call:var(--move)"><strong>1 · SIIRTO</strong><span>“sanoi” on nyt puhujan jäljessä.</span><div class="role">Tätä seuraavat</div><div class="metricchips"><span class="metricchip">TER · SHIFT *</span><span class="metricchip">SANA-LEVENSHTEIN</span></div></div>
+<div class="callout" data-side="left" data-to="t-cut" style="--call:var(--cut)"><strong>2 · POISTO</strong><span>“täällä” poistuu <b>tästä virkkeestä</b>.</span><div class="role">Näkee poistomuutoksena</div><div class="metricchips"><span class="metricchip">SANA-LEVENSHTEIN</span><span class="metricchip">TER</span><span class="metricchip">MERKKI-LEVENSHTEIN</span></div></div>
+<div class="callout" data-side="left" data-to="t-keep" style="--call:var(--keep)"><strong>3 · SÄILYMINEN</strong><span>“Tule tänne” säilyy samoina sanoina ja samassa järjestyksessä.</span><div class="role">Mittaa säilymistä</div><div class="metricchips"><span class="metricchip">SANAMUOTORETENTIO</span><span class="metricchip">LEMMARETENTIO</span><span class="metricchip">LEMMA-BIGRAMMIRETENTIO</span><span class="metricchip">JACCARD 2-GRAMMI</span></div></div>
+</div>
+<div class="atlas-center">
+<div class="ver old">V1 · 1. versio</div>
+<div class="quotation">»<mark class="keep">Tule tänne</mark>», <mark class="move">sanoi</mark> <mark class="cut" id="t-old-replace">tämä</mark> Maijalle, »koetetaan <mark class="cut" id="t-cut">täällä<sup class="target-index">2</sup></mark> hieman rauhoittua!»</div>
+<div class="atlas-divider"></div>
+<div class="ver new">V2 · 2. versio</div>
+<div class="quotation">»<mark class="keep" id="t-keep">Tule tänne<sup class="target-index">3</sup></mark>», <mark class="add" id="t-replace">hän<sup class="target-index">4</sup></mark> <mark class="move" id="t-move">sanoi<sup class="target-index">1</sup></mark> Maijalle, »<span class="gramrange" id="t-gram"><mark class="add" id="t-add">ja<sup class="target-index">5</sup></mark> koetetaan hieman<sup class="target-index">6</sup></span> rauhoittua!»</div>
+</div>
+<div class="atlas-side right">
+<div class="callout" data-side="right" data-to="t-replace" style="--call:var(--add)"><strong>4 · KORVAUS</strong><span>“tämä” → “hän”. Sanan näkyvä muoto ja lemma vaihtuvat.</span><div class="role">Näkee muokkauksena</div><div class="metricchips"><span class="metricchip">SANA-LEVENSHTEIN</span><span class="metricchip">MERKKI-LEVENSHTEIN</span><span class="metricchip">TER</span></div></div>
+<div class="callout" data-side="right" data-to="t-add" style="--call:var(--add)"><strong>5 · LISÄYS</strong><span>“ja” tulee virkkeeseen uutena sanana.</span><div class="role">Näkee lisäyksenä</div><div class="metricchips"><span class="metricchip">SANA-LEVENSHTEIN</span><span class="metricchip">TER</span><span class="metricchip">SANAMÄÄRÄ</span></div></div>
+<div class="callout" data-side="right" data-to="t-gram" style="--call:var(--div)"><strong>6 · UUSI SANAKETJU</strong><span><b>ja koetetaan</b> = bigrammi; <b>ja koetetaan hieman</b> = trigrammi. Nämä eivät esiinny tässä järjestyksessä V1:ssä.</span><div class="role">Näkee sanajakson muutoksena</div><div class="metricchips"><span class="metricchip">JACCARD 2-GRAMMI</span><span class="metricchip">JACCARD 3-GRAMMI</span><span class="metricchip">LEMMA-BIGRAMMIRETENTIO</span></div></div>
+</div>
+<svg aria-hidden="true" class="atlas-links" focusable="false"></svg>
+</div>
+<h4 class="subunit">Koko tekstin ominaisuudet</h4>
+<div class="scopebox">
+<div>
+<b>MATTR-50</b>
+Mittaa erilaisten sanamuotojen keskimääräistä osuutta liukuvissa 50 sanan jaksoissa. Toiston väheneminen voi kasvattaa arvoa. Yksittäisestä sanamuutoksesta ei voi päätellä kokonaisarvon muutosta. Varo! Sanamuotopohjainen MATTR voi kasvaa myös taivutusmuotojen vaihtelun seurauksena ilman sanaston varsinaista rikastumista.
+</div>
+<div>
+<b>Classic Burrows’ Delta / MFW</b>
+Vertaa V1:n ja V2:n yhteiseltä sanalistalta valittujen yleisimpien sanojen standardoituja suhteellisia käyttötiheyksiä. Vertailupohjana ovat nyt versioiden omat tekstijaksot, mutta myös ulkopuolista korpusta voitaisiin hyödyntää, jolloin laskentapohja muuttuisi. Delta voi heijastaa sekä sisällöllisiä että tyylillisiä eroja ja yhtäläisyyksiä. Tulkintaan tarvitaan tekstin tunteva ihminen, sanakohtaiset tiedot Delta-arvoon vaikuttaneista muutoksista sekä edustavat esimerkkivirkkeet.
+</div>
+<div>
+<b>Virkemäärä · merkkimäärä</b>
+Mittaavat rakenteen ja pituuden kokonaismuutoksia.
+</div>
+</div>
+
+<h4 class="subunit">Tarkennukset virkeparin tulkintaan</h4>
+<div class="direct">
+<b>TER · SHIFT</b><br>
+TER voi käsitellä sanajakson siirtona. Tässä virkkeessä on myös korvaus ja lisäys. Raportti 05 ei kerro, mitä operaatioita TER todella käytti.
+</div>
+<div class="direct">
+<b>Sanamuotoretentio</b><br>
+Vaikka sana <mark class="cut">täällä</mark> on poistettu tästä virkkeestä, se löytyy edelleen muualta V2-versiosta. Mittari tarkastelee sanamuotojen säilymistä koko tekstissä niiden sijainnista riippumatta.
+</div>
+
+<h4 class="subunit">Suuremman mittariarvon merkitys</h4>
+<div class="metric-compass">
+<span><b>Jaccard ja retentio ↑</b><br>
+Suurempi yhteisten tai säilyneiden sanojen, lemmojen tai sanajaksojen osuus.</span>
+<span><b>TER ja Levenshtein-etäisyys ↑</b><br>
+Suurempi laskennallinen muokkaustarve tekstiversioiden välillä. Normalisoiduissa mittareissa muokkaustarve suhteutetaan vertailupituuteen.</span>
+<span><b>Classic Burrows’ Delta ↑</b><br>
+Suurempi ero yleisten sanojen standardoiduissa käyttötiheyksissä.</span>
+<span><b>MATTR ↑</b><br>
+Enemmän sanamuotojen vaihtelua 50 sanan jaksoissa.</span>
+</div>
+</article></section><details class="results-wrap" id="tulokset"><summary>Näytä alkuperäisten raporttien koko tekstiparin mittaustulokset</summary>
+<div class="resultcontent">
+<p>Nämä luvut ovat lähderaporteista. Yllä olevat diff-esimerkit ovat vain havainnollistavia eivätkä ole yksittäisten virkkeiden TER-, Delta- tai MATTR-raportteja.</p><div class="metric-key"><b>Lukusuunta</b><span class="keypart">Jaccard · retentio · samankaltaisuus ↑ = lähempänä V1:tä</span><span class="keypart">Levenshtein · TER · Delta ↑ = enemmän eroa</span><span class="keypart">MATTR ↑ = monipuolisempi sanasto</span></div>
+<h3>Sanasto, rakenne ja säilyminen · raportti 01</h3>
+<div class="tablewrap"><table><thead><tr><th>Mittari</th><th>Tulos</th><th>Mitä kokonaisluku kuvaa?</th></tr></thead><tbody>
+<tr><td><b>MATTR-50</b></td><td>0,909 → 0,915 (Δ +0,006)</td><td>50 sanan ikkunoiden keskimääräinen sanamuotojen monimuotoisuus</td></tr>
+<tr><td><b>Sanamuotoretentio</b></td><td>77,9 %</td><td>V1:n näkyvien sanamuotojen säilyminen V2:ssa</td></tr>
+<tr><td><b>Lemmaretentio</b></td><td>84,6 %</td><td>V1:n perussanojen säilyminen, vaikka taivutus muuttuu</td></tr>
+<tr><td><b>Lemma-bigrammiretention</b></td><td>55,5 %</td><td>V1:n perusmuotojen peräkkäisten parien säilyminen</td></tr>
+<tr><td><b>Lausemäärä</b></td><td>V1 49 → V2 57</td><td>8  enemmän; tarkista kaavan laskentayksikkö: virke vai lause (virke, jos kyseessä NLP-jäsentimen sentence-yksikkö); split/merge-kohdat tarkistettava erikseen</td></tr>
+<tr><td><b>Sanamäärä (R-sanoitus)</b></td><td>V1 586 → V2 580</td><td>R-raportin sanajako; voi erota Stanzan tokenisoinnista</td></tr>
+<tr><td><b>Merkkimäärä (R)</b></td><td>V1 4 477 → V2 4 457</td><td>Tekstin pituus merkkeinä</td></tr>
+</tbody></table></div>
+<h3>Merkit ja paikalliset sanajaksot · raportti 04</h3>
+<div class="tablewrap"><table><thead><tr><th>Mittari</th><th>Tulos</th><th>Mitä se tarkoittaa?</th></tr></thead><tbody>
+<tr><td><b>Merkkitason Levenshtein</b></td><td>1 096 ilman välimerkkejä · 1 136 mukana</td><td>Merkkilisäysten, -poistojen ja -korvausten vähimmäismäärä</td></tr>
+<tr><td><b>Normalisoitu merkkisamankaltaisuus</b></td><td>0,747 ilman välimerkkejä · 0,746 mukana</td><td>0 = erilaiset, 1 = identtiset samalla normalisoinnilla</td></tr>
+<tr><td><b>Jaccard 2-grammi</b></td><td>0,346</td><td>568 eri V1-paria; 560 eri V2-paria; 290 yhteistä; 278 vain V1:ssä, 270 vain V2:ssa. Yhteensä 585 / 579 pariesiintymää.</td></tr>
+<tr><td><b>Jaccard 3-grammi</b></td><td>0,244</td><td>582 eri V1-trigrammia; 576 eri V2-trigrammia; 227 yhteistä; 355 vain V1:ssä, 349 vain V2:ssa. Yhteensä 584 / 578 trigrammiesiintymää.</td></tr>
+</tbody></table></div>
+<h3>Editointietäisyys · raportti 05</h3>
+<div class="caution"><b>TÄRKEÄ SUUNTARAJOITUS:</b> tässä ajossa syötteet olivat teknisesti <b>V2 = hypothesis, V1 = reference</b>. Tarkoitus on tarkastella aina tekstin kehitystä V1 → V2, mutta alla olevat TER- ja prosenttiarvot ovat alkuperäisen vastakkaissuuntaisen ajon tuloksia. Niitä ei saa nimetä uudelleen V1→V2-prosenteiksi. Kun verrataan kahta tekstiversiota, tarvittavien sanamuokkausten määrä on sama riippumatta siitä, kumpaan suuntaan vertailu tehdään. Prosenttiluku voi kuitenkin muuttua, koska se lasketaan suhteessa vertailutekstin sanamäärään. Jos tekstit ovat eripituisia, myös prosenttiluvut eroavat toisistaan.</div>
+<div class="tablewrap"><table><thead><tr><th>Mittari</th><th>Alkuperäinen arvo *</th><th>Operaatioita / vertailupituus</th></tr></thead><tbody>
+<tr><td><b>TER · ilman välimerkkejä</b></td><td>35,154 % *</td><td>206 / 586</td></tr>
+<tr><td><b>TER · välimerkit mukana</b></td><td>36,860 % *</td><td>216 / 586</td></tr>
+<tr><td><b>Sanatason Levenshtein</b></td><td>36,177 % *</td><td>212 / 586</td></tr>
+<tr><td><b>Token-Levenshtein, välimerkit mukana</b></td><td>32,192 % *</td><td>235 / 730</td></tr>
+<tr><td><b>TER-välimerkkivarianttien ero</b></td><td>+1,706 prosenttiyksikköä *</td><td>Kuvaileva ero; ei pilkkumuokkausten prosenttiosuus</td></tr>
+<tr><td><b>Levenshtein-varianttien ero</b></td><td>−3,986 prosenttiyksikköä *</td><td>Vertailun nimittäjä vaihtuu, joten ero ei ole välimerkkieditoinnin osuus</td></tr>
+</tbody></table></div>
+<p>* Raportti 05: SacreBLEU 2.6.0, TER-tokenisointi tercom, analyysiyksikkö koko dokumentti (1 segmentti). HTER-nimitystä ei käytetä, sillä kyseessä ei ole todennettu HTER-asetelma.</p>
+<h3>Stylometria · raportti 02</h3>
+<div class="tablewrap"><table><thead><tr><th>Mittari</th><th>Tulos</th><th>Selitys</th></tr></thead><tbody>
+<tr><td><b>Classic Burrows’ Delta / MFW</b></td><td>100: 0,404 · 200: 0,237 · 300: 0,197 · 400: 0,366 · 500: 0,489</td><td>Kahden V1–V2-jaksoparin Delta-etäisyyksien keskiarvo kullakin MFW-asetuksella; MFW on yleisimpien sanojen määrä</td></tr>
+<tr><td><b>MFW-vakaus</b></td><td>Keskiarvojen vaihteluväli 0,293</td><td>Delta-tuloksen herkkyys valittujen yleisimpien sanojen määrälle</td></tr>
+<tr><td><b>Jaksojen välinen vaihtelu</b></td><td>Jaksojen keskiarvojen SD 0,019</td><td>Etäisyyden vaihtelu tekstin kahden jakson välillä</td></tr>
+<tr><td><b>Jaksojen keski-Delta</b></td><td>001: 0,352 · 002: 0,325</td><td>Kunkin V1–V2-jaksoparin Delta-arvojen keskiarvo viidellä MFW-asetuksella</td></tr>
+<tr><td><b>Bootstrap consensus tree</b></td><td>Consensus-raja 50 %</td><td>Ryhmittymisen vakaustarkistus; analyysikorpus pieni, samat tekstisisällöt voivat vaikuttaa läheisyyteen</td></tr>
+</tbody></table></div>
+<h3>Taustana lähdetekstin (SOURCE) profiili · raportti 01</h3>
+<p>771 sanaa · 54 lausetta · keskimäärin 14,3 sanaa/lause · MATTR-50 0,824. Eri kielten profiileja ei verrata suoraan V1- ja V2-versioihin.</p>
+</div></details><details class="results-wrap" id="esimerkkitaulukko" open=""><summary>Samat mittarit — todelliset väridiff-esimerkit</summary><div class="resultcontent"><p class="supplement-intro">Samat tulokset ja selitykset kuin edellisessä osiossa. Väridiff kertoo, miltä mittarin tarkastelema muutos voi näyttää V1 → V2 -tekstissä.</p><h3>Sanasto, rakenne ja säilyminen · raportti 01</h3><div class="tablewrap color-results-table-wrap"><table class="augmented-results"><thead><tr><th>Mittari</th><th>Tulos</th><th>Mitä kokonaisluku kuvaa?</th><th>V1 (1.) → V2 (2.) · väridiff-esimerkki</th></tr></thead><tbody>
+<tr><td data-label="Mittari"><b>MATTR-50</b></td><td data-label="Tulos">0,909 → 0,915 (Δ +0,006)</td><td data-label="Mitä kokonaisluku kuvaa?">50 sanan ikkunoiden keskimääräinen sanamuotojen monimuotoisuus</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">… kuumuus <mark class="keep">ja</mark> tungos … ohitseen, <mark class="cut">ja</mark> niin kova oli kiire…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">… kuumuus <mark class="keep">ja</mark> tungos … ohitseen<mark class="punct">.</mark> Niin kova oli kiire…</span></div><div class="meaning profile"><span class="tendency">↑ = monipuolisempi sanasto</span><span>0,909 → 0,915 = sanamuodot monipuolistuvat hieman. 50 sanan näytteessä ”ja” toistuu 2 → 1 kertaa; erilaisia muotoja 44 → 45 / 50 (↑).</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Sanamuotoretentio</b></td><td data-label="Tulos">77,9 %</td><td data-label="Mitä kokonaisluku kuvaa?">V1:n näkyvien sanamuotojen säilyminen V2:ssa</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">… <mark class="cut">miltei</mark> sietämättömiksi.</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">… <mark class="add">liki</mark> sietämättömiksi.</span></div><div class="meaning"><span class="tendency">↑ = enemmän säilyviä sanoja</span><span>77,9 % = V1:n sanamuodoista noin 78/100 säilyy. ”miltei” katoaa koko V2:sta → retentio ↓.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Lemmaretentio</b></td><td data-label="Tulos">84,6 %</td><td data-label="Mitä kokonaisluku kuvaa?">V1:n perussanojen säilyminen, vaikka taivutus muuttuu</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…<mark class="morph">kokeneempaan</mark> ystäväänsä.</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…<mark class="morph">kokeneempaa</mark> ystäväänsä.</span></div><div class="meaning"><span class="tendency">↑ = enemmän säilyviä lemmoja</span><span>84,6 % = V1:n lemmoista noin 85/100 säilyy. “kokeneempaan” → “kokeneempaa”: lemma säilyy, taivutuksen muuttaminen ei pienennä arvoa.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Lemma-bigrammiretention</b></td><td data-label="Tulos">55,5 %</td><td data-label="Mitä kokonaisluku kuvaa?">V1:n perusmuotojen peräkkäisten parien säilyminen</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…<mark class="morph">kokeneempaan ystäväänsä</mark>.</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…<mark class="morph">kokeneempaa ystäväänsä</mark>.</span></div><div class="meaning"><span class="tendency">↑ = enemmän säilyviä lemmapareja</span><span>55,5 % = V1:n peräkkäisistä lemmapareista noin 56/100 löytyy V2:sta. “kokenut | ystävä” säilyy → ei vähennä retentiota.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Lausemäärä</b></td><td data-label="Tulos">V1 49 → V2 57</td><td data-label="Mitä kokonaisluku kuvaa?">8 lausetta enemmän; split/merge-kohdat tarkistettava erikseen</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…<mark class="punct">läpinäkyvä,</mark> hiljaiseen nurkkaan…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…<mark class="punct">läpinäkyvä.</mark> <mark class="add">He menivtä</mark> hiljaiseen nurkkaan…</span></div><div class="meaning neutral"><span class="tendency">↑ = enemmän virkkeitä</span><span>49 → 57 = kahdeksan enemmän. Jos virke jakautuu kahdeksi: +1.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Sanamäärä (R-sanoitus)</b></td><td data-label="Tulos">V1 586 → V2 580</td><td data-label="Mitä kokonaisluku kuvaa?">R-raportin sanajako; voi erota Stanzan tokenisoinnista</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">Hän kummasteli, että <mark class="cut">tämä</mark> lapsi…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">Hän kummasteli, että lapsi…</span></div><div class="meaning neutral"><span class="tendency">↓ = vähemmän sanoja</span><span>586 → 580 = kuusi sanaa vähemmän. “tämä” poistuu (−1).</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Merkkimäärä (R)</b></td><td data-label="Tulos">V1 4 477 → V2 4 457</td><td data-label="Mitä kokonaisluku kuvaa?">Tekstin pituus merkkeinä</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…<mark class="cut">ensimäiset opetukset</mark>…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…<mark class="add">ensimmäiset opit</mark>…</span></div><div class="meaning neutral"><span class="tendency">↓ = lyhyempi teksti</span><span>4 477 → 4 457 = 20 merkkiä vähemmän. “ensimäiset opetukset” → “ensimmäiset opit”: merkkimäärä pienenee.</span></div></td></tr>
+</tbody></table></div><h3>Merkit ja paikalliset sanajaksot · raportti 04</h3><div class="tablewrap color-results-table-wrap"><table class="augmented-results"><thead><tr><th>Mittari</th><th>Tulos</th><th>Mitä se tarkoittaa?</th><th>V1 (1.) → V2 (2.) · väridiff-esimerkki</th></tr></thead><tbody>
+<tr><td data-label="Mittari"><b>Merkkitason Levenshtein</b></td><td data-label="Tulos">1 096 ilman välimerkkejä · 1 136 mukana</td><td data-label="Mitä se tarkoittaa?">Merkkilisäysten, -poistojen ja -korvausten vähimmäismäärä</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">Maija vaikeni <mark class="cut">heti</mark> ja katsoi…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">Maija vaikeni <mark class="add">oitis</mark> ja katsoi…</span></div><div class="meaning distance"><span class="tendency">↑ = enemmän merkkieroa</span><span>1 096 = vähintään 1 096 merkin lisäystä, poistoa tai korvausta ilman välimerkkejä. “heti” → “oitis”: merkkejä on muokattu.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Normalisoitu merkkisamankaltaisuus</b></td><td data-label="Tulos">0,747 ilman välimerkkejä · 0,746 mukana</td><td data-label="Mitä se tarkoittaa?">0 = erilaiset, 1 = identtiset samalla normalisoinnilla</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…<mark class="cut">heti</mark>…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…<mark class="add">oitis</mark>…</span></div><div class="meaning"><span class="tendency">↑ = enemmän samankaltaisuutta</span><span>0,747 = 74,7 % laskennallista merkkisamankaltaisuutta. 1 = sama, 0 = suurin ero asteikolla. “heti” → “oitis”: ↓.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Jaccard 2-grammi</b></td><td data-label="Tulos">0,346</td><td data-label="Mitä se tarkoittaa?">568 eri V1-paria; 560 eri V2-paria; 290 yhteistä; 278 vain V1:ssä, 270 vain V2:ssa. Yhteensä 585 / 579 pariesiintymää.</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…ryömi <mark class="cut">kennostaan esiin</mark>…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…ryömi <mark class="add">esiin kennostaan</mark>…</span></div><div class="meaning"><span class="tendency">↑ = enemmän yhteisiä pareja</span><span>0,346 = 290/838 erilaista sanaparia yhteisiä. Siirto katkaisee tässä ”ryömi | kennostaan” -parin → Jaccard voi ↓, jos pari ei säily muualla.</span></div><div class="jaccard-key"><span><b>↓ Pienempi Jaccard</b> = vähemmän yhteisiä sanajaksoja, enemmän erilaisuutta.</span><span><b>↑ Suurempi Jaccard</b> = enemmän yhteisiä sanajaksoja, enemmän samankaltaisuutta.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Jaccard 3-grammi</b></td><td data-label="Tulos">0,244</td><td data-label="Mitä se tarkoittaa?">582 eri V1-trigrammia; 576 eri V2-trigrammia; 227 yhteistä; 355 vain V1:ssä, 349 vain V2:ssa. Yhteensä 584 / 578 trigrammiesiintymää.</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…ja <mark class="cut">ryömi kennostaan esiin</mark>…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…ja <mark class="add">ryömi esiin kennostaan</mark>…</span></div><div class="meaning"><span class="tendency">↑ = enemmän yhteisiä kolmikoita</span><span>0,244 = 227/931 erilaista kolmen sanan jaksoa yhteisiä. Siirto katkaisee tässä ”ja | ryömi | kennostaan” -jakson → Jaccard voi ↓, jos jakso ei säily muualla.</span></div><div class="jaccard-key"><span><b>↓ Pienempi Jaccard</b> = vähemmän yhteisiä sanajaksoja, enemmän erilaisuutta.</span><span><b>↑ Suurempi Jaccard</b> = enemmän yhteisiä sanajaksoja, enemmän samankaltaisuutta.</span></div></td></tr>
+</tbody></table></div><h3>Editointietäisyys · raportti 05</h3><div class="tablewrap color-results-table-wrap"><table class="augmented-results"><thead><tr><th>Mittari</th><th>Alkuperäinen arvo *</th><th>Operaatioita / vertailupituus</th><th>V1 (1.) → V2 (2.) · väridiff-esimerkki</th></tr></thead><tbody>
+<tr><td data-label="Mittari"><b>TER · ilman välimerkkejä</b></td><td data-label="Alkuperäinen arvo *">35,154 % *</td><td data-label="Operaatioita / vertailupituus">206 / 586</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">Maija vaikeni <mark class="cut">heti</mark>…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">Maija vaikeni <mark class="add">oitis</mark>…</span></div><div class="inline-note">Myös sanan siirto (TER SHIFT):</div><div class="microline"><span class="microver old">V1</span><span class="microphrase">…ryömi kennostaan <mark class="move">esiin</mark>…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…ryömi <mark class="move">esiin</mark> kennostaan…</span></div><div class="meaning distance"><span class="tendency">↑ = enemmän editointia</span><span>35,154 % = 206 operaatiota / 586 vertailusanaa. “heti” → “oitis”: korvaus; siirretty sana voidaan käsitellä TER SHIFTinä.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>TER · välimerkit mukana</b></td><td data-label="Alkuperäinen arvo *">36,860 % *</td><td data-label="Operaatioita / vertailupituus">216 / 586</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…hiljaisella<mark class="punct">,</mark> mutta…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…hiljaisella mutta…</span></div><div class="meaning distance"><span class="tendency">↑ = enemmän editointia</span><span>36,860 % = 216 operaatiota / 586 vertailusanaa. Pilkun poisto lisää välimerkit huomioivaan vertailuun muokkauksen.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Sanatason Levenshtein</b></td><td data-label="Alkuperäinen arvo *">36,177 % *</td><td data-label="Operaatioita / vertailupituus">212 / 586</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">Maija vaikeni <mark class="cut">heti</mark>…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">Maija vaikeni <mark class="add">oitis</mark>…</span></div><div class="meaning distance"><span class="tendency">↑ = enemmän sanaedittejä</span><span>36,177 % = 212 sanaeditointia / 586 vertailusanaa. “heti” → “oitis”: yksi sanakorvaus.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Token-Levenshtein, välimerkit mukana</b></td><td data-label="Alkuperäinen arvo *">32,192 % *</td><td data-label="Operaatioita / vertailupituus">235 / 730</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…hiljaisella <mark class="punct">,</mark> mutta…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…hiljaisella mutta…</span></div><div class="meaning distance"><span class="tendency">↑ = enemmän tokenedittejä</span><span>32,192 % = 235 tokeneditointia / 730 vertailutokenia. Pilkun poisto: yksi tokenmuokkaus.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>TER-välimerkkivarianttien ero</b></td><td data-label="Alkuperäinen arvo *">+1,706 prosenttiyksikköä *</td><td data-label="Operaatioita / vertailupituus">Kuvaileva ero; ei pilkkumuokkausten prosenttiosuus</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…hiljaisella<mark class="punct">,</mark> mutta…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…hiljaisella mutta…</span></div><div class="meaning neutral"><span class="tendency">+ = välimerkit mukana suurempi</span><span>+1,706 prosenttiyksikköä = 36,860 − 35,154. Pilkun poisto näkyy vain välimerkit huomioivassa laskussa.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Levenshtein-varianttien ero</b></td><td data-label="Alkuperäinen arvo *">−3,986 prosenttiyksikköä *</td><td data-label="Operaatioita / vertailupituus">Vertailun nimittäjä vaihtuu, joten ero ei ole välimerkkieditoinnin osuus</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">…hiljaisella<mark class="punct">,</mark> mutta…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">…hiljaisella mutta…</span></div><div class="meaning neutral"><span class="tendency">− = välimerkit mukana pienempi</span><span>−3,986 prosenttiyksikköä = 32,192 − 36,177. Edittejä on enemmän (235 vs. 212), mutta vertailutokeneita vielä enemmän (730 vs. 586).</span></div></td></tr>
+</tbody></table></div><h3>Stylometria · raportti 02</h3><div class="tablewrap color-results-table-wrap"><table class="augmented-results"><thead><tr><th>Mittari</th><th>Tulos</th><th>Selitys</th><th>V1 (1.) → V2 (2.) · väridiff-esimerkki</th></tr></thead><tbody>
+<tr><td data-label="Mittari"><b>Classic Burrows’ Delta / MFW</b></td><td data-label="Tulos">100: 0,404 · 200: 0,237 · 300: 0,197 · 400: 0,366 · 500: 0,489</td><td data-label="Selitys">Kahden V1–V2-jaksoparin Delta-etäisyyksien keskiarvo kullakin MFW-asetuksella; MFW on yleisimpien sanojen määrä</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">»Tule tänne», <mark class="move">sanoi</mark> <mark class="cut">tämä</mark> Maijalle…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">»Tule tänne», <mark class="add">hän</mark> <mark class="move">sanoi</mark> Maijalle…</span></div><div class="meaning profile"><span class="tendency">↑ = suurempi tyyliprofiilin ero</span><span>Delta 0 = sama sanojen käyttöprofiili; suurempi = erilaisempi, ei ylärajaa 1. “tämä” → “hän” voi muuttaa jakaumaa; vaikutussuunta vaatii koko tekstin.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>MFW-vakaus</b></td><td data-label="Tulos">Keskiarvojen vaihteluväli 0,293</td><td data-label="Selitys">Delta-tuloksen herkkyys valittujen yleisimpien sanojen määrälle</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">»Tule tänne», <mark class="move">sanoi</mark> <mark class="cut">tämä</mark> Maijalle…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">»Tule tänne», <mark class="add">hän</mark> <mark class="move">sanoi</mark> Maijalle…</span></div><div class="meaning profile"><span class="tendency">↑ = herkempi MFW-valinnalle</span><span>0,293 = suurimman ja pienimmän keski-Deltan ero. Sananvaihdon vaikutus tähän lukuun ei selviä yhdestä kohdasta.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Jaksojen välinen vaihtelu</b></td><td data-label="Tulos">Jaksojen keskiarvojen SD 0,019</td><td data-label="Selitys">Etäisyyden vaihtelu tekstin kahden jakson välillä</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">»Tule tänne», <mark class="move">sanoi</mark> <mark class="cut">tämä</mark> Maijalle…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">»Tule tänne», <mark class="add">hän</mark> <mark class="move">sanoi</mark> Maijalle…</span></div><div class="meaning profile"><span class="tendency">↑ = enemmän vaihtelua jaksojen välillä</span><span>0,019 = kahden jakson keski-Delta-arvojen hajonta. Yksi sananvaihto ei osoita vaikutussuuntaa.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Jaksojen keski-Delta</b></td><td data-label="Tulos">001: 0,352 · 002: 0,325</td><td data-label="Selitys">Kunkin V1–V2-jaksoparin Delta-arvojen keskiarvo viidellä MFW-asetuksella</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">»Tule tänne», <mark class="move">sanoi</mark> <mark class="cut">tämä</mark> Maijalle…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">»Tule tänne», <mark class="add">hän</mark> <mark class="move">sanoi</mark> Maijalle…</span></div><div class="meaning profile"><span class="tendency">↑ = suurempi jakson tyyliero</span><span>0,352 (jakso 001) &gt; 0,325 (002): ensimmäisen jakson V1–V2-profiiliero on suurempi. Yksittäinen sananvaihto ei kerro vaikutussuuntaa.</span></div></td></tr>
+<tr><td data-label="Mittari"><b>Bootstrap consensus tree</b></td><td data-label="Tulos">Consensus-raja 50 %</td><td data-label="Selitys">Ryhmittymisen vakaustarkistus; analyysikorpus pieni, samat tekstisisällöt voivat vaikuttaa läheisyyteen</td><td class="diffcell" data-label="V1 → V2 · väridiff"><div class="microline"><span class="microver old">V1</span><span class="microphrase">»Tule tänne», <mark class="move">sanoi</mark> <mark class="cut">tämä</mark> Maijalle…</span></div><div class="microline"><span class="microver new">V2</span><span class="microphrase">»Tule tänne», <mark class="add">hän</mark> <mark class="move">sanoi</mark> Maijalle…</span></div><div class="meaning neutral"><span class="tendency">50 % = ryhmän hyväksymisraja</span><span>Ryhmä hyväksytään konsensuspuuhun, kun se esiintyy vähintään puolessa bootstrap-puista. “tämä” → “hän” ei yksin selitä ryhmittymistä.</span></div></td></tr>
+</tbody></table></div><h3>Taustana lähdetekstin (SOURCE) profiili · raportti 01</h3><p>771 sanaa · 54 lausetta · keskimäärin 14,3 sanaa/lause · MATTR-50 0,824. Eri kielten profiileja ei verrata suoraan V1- ja V2-versioihin.</p></div></details><section class="metric-map" id="mittarijarjestys"><h2>Mittarit yleisestä yksityiskohtaiseen</h2><p class="metric-map-intro">Ensin koko tekstin laajuus ja yleispiirteet, lopuksi yksittäiset sanat ja merkit.</p><div class="metric-ladder"><article class="metric-level"><div class="metric-level-title"><span class="metric-stage">01</span><h3>Tekstin pituus ja rakenne</h3></div><div class="metric-defs"><div class="metric-def"><b>Sanamäärä</b><span>Sanojen kokonaismäärä.</span></div><div class="metric-def"><b>Merkkimäärä</b><span>Tekstin pituus merkkeinä.</span></div><div class="metric-def"><b>Virkemäärä</b><span>Virkkeiden määrä; jakaminen näkyy tässä.</span></div></div></article><article class="metric-level"><div class="metric-level-title"><span class="metric-stage">02</span><h3>Sanaston ja tyylin yleiskuva</h3></div><div class="metric-defs"><div class="metric-def"><b>MATTR-50</b><span>Sanamuotojen monimuotoisuus 50 sanan jaksoissa.</span></div><div class="metric-def"><b>Classic Burrows’ Delta</b><span>Yleisten sanojen käyttöprofiilien etäisyys.</span></div><div class="metric-def"><b>MFW</b><span>Kuinka monta yleisintä sanaa vertailuun otetaan.</span></div><div class="metric-def"><b>MFW-vakaus</b><span>Delta-tuloksen herkkyys yleisimpien sanojen määrälle.</span></div><div class="metric-def"><b>Jaksojen keski-Delta</b><span>Kunkin jakson Delta-arvojen keskiarvo eri MFW-asetuksilla.</span></div><div class="metric-def"><b>Jaksojen välinen SD</b><span>Kuinka paljon jaksojen erot vaihtelevat?</span></div><div class="metric-def"><b>Bootstrap consensus tree</b><span>Ryhmittymän toistuminen uusintaotoksissa.</span></div></div></article><article class="metric-level"><div class="metric-level-title"><span class="metric-stage">03</span><h3>Mitä 1. versiosta säilyi?</h3></div><div class="metric-defs"><div class="metric-def"><b>Sanamuotoretentio</b><span>Täsmälleen samojen sanamuotojen säilyminen.</span></div><div class="metric-def"><b>Lemmaretentio</b><span>Perusmuotojen säilyminen taivutuksesta riippumatta.</span></div><div class="metric-def"><b>Lemma-bigrammiretention</b><span>Peräkkäisten lemmaparien säilyminen.</span></div></div></article><article class="metric-level"><div class="metric-level-title"><span class="metric-stage">04</span><h3>Peräkkäisten sanojen vastaavuus</h3></div><div class="metric-defs"><div class="metric-def"><b>Jaccard 2-grammi</b><span>Yhteisten sanaparien osuus kaikista erilaisista sanapareista.</span></div><div class="metric-def"><b>Jaccard 3-grammi</b><span>Yhteisten kolmen sanan jaksojen osuus kaikista erilaisista jaksoista.</span></div></div></article><article class="metric-level"><div class="metric-level-title"><span class="metric-stage">05</span><h3>Sanojen muokkaustarve</h3></div><div class="metric-defs"><div class="metric-def"><b>Sanatason Levenshtein</b><span>Lisäys, poisto ja korvaus sanoissa.</span></div><div class="metric-def"><b>TER</b><span>Sanaeditoinnit sekä mahdolliset sanajaksojen siirrot.</span></div><div class="metric-def"><b>TER SHIFT</b><span>Kokonaisen sanan tai jakson siirto.</span></div><div class="metric-def"><b>Token-Levenshtein</b><span>Muokkaukset myös välimerkkitokeneissa.</span></div><div class="metric-def"><b>TER-varianttien ero</b><span>Välimerkkien mukanaolon vaikutus TER-lukuun.</span></div><div class="metric-def"><b>Levenshtein-varianttien ero</b><span>Eri tokenisointien prosenttilukujen ero.</span></div></div></article><article class="metric-level"><div class="metric-level-title"><span class="metric-stage">06</span><h3>Yksittäiset merkit</h3></div><div class="metric-defs"><div class="metric-def"><b>Merkkitason Levenshtein</b><span>Kirjainten ja muiden merkkien muokkausten määrä.</span></div><div class="metric-def"><b>Normalisoitu merkkisamankaltaisuus</b><span>Pituuteen suhteutettu samuus välillä 0–1.</span></div></div></article></div><p class="metric-map-foot">Jaccard ja retentio: suurempi = enemmän yhteistä. Levenshtein-etäisyys, TER ja Delta: suurempi = suurempi ero. MATTR: suurempi = monipuolisempi sanasto.</p></section><section aria-labelledby="esimerkit"><h2 id="esimerkit">Näe muutos tekstissä <span class="thin">· ensin lause, sitten nimi</span></h2>
+<article class="case" id="shift">
+<div class="casehead"><div class="case-no">2</div><div><h3>Sanajono: yksi sana siirtyy uuteen paikkaan</h3><small>TER · SHIFT = KOKONAISEN SANAN TAI SANARYHMÄN SIIRTO</small></div></div>
+<div class="pair"><div class="ver old">V1 · 1</div><div class="quotation">…heräsi eloon ja ryömi kennostaan <mark class="move">esiin</mark>, oli häntä auttamassa…</div>
+<div class="ver new">V2 · 2</div><div class="quotation">…heräsi eloon ja ryömi <mark class="move">esiin</mark> kennostaan, häntä oli auttamassa…</div></div>
+<div class="shift-explainer">
+<h4>Seuraa vain violettia sanaa: <b>esiin</b></h4>
+<div aria-label="V1: ryömi kennostaan esiin. Sana esiin siirretään kennostaan-sanan eteen. V2: ryömi esiin kennostaan." class="move-rows" role="img">
+<div class="steps-label">V1</div><div class="move-cells"><div class="move-tile">ryömi</div><div class="move-tile">kennostaan</div><div class="move-tile moving">esiin</div></div>
+<div class="move-bridge"><svg aria-hidden="true" viewbox="0 0 340 48"><defs><marker id="v4arrow" markerheight="8" markerwidth="8" orient="auto" refx="5" refy="3"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#7044b7" stroke-width="2"></path></marker></defs><path d="M285 4 C284 37 172 -6 170 41" fill="none" marker-end="url(#v4arrow)" stroke="#7146b8" stroke-linecap="round" stroke-width="4"></path></svg><span>SIIRRÄ “esiin” ennen sanaa “kennostaan”</span></div>
+<div class="steps-label">V2</div><div class="move-cells"><div class="move-tile">ryömi</div><div class="move-tile moving">esiin</div><div class="move-tile">kennostaan</div></div>
+</div>
+<div class="algorithms">
+<div class="algorithm"><b>TER · SHIFT</b><p><span class="count">1 siirto</span> voi riittää tässä kolmen sanan esimerkissä: ota <b>esiin</b> ja siirrä se edelle. TER sallii tämän operaatiotyypin.</p></div>
+<div class="algorithm"><b>SANATASON LEVENSHTEIN</b><p><span class="count">2 muokkausta</span> samassa kolmen sanan jonossa: algoritmi käyttää kahta korvausta <i>tai</i> poistoa ja lisäystä. Erillistä SHIFTiä ei ole.</p></div>
+</div>
+<p class="small-accuracy">Nämä <b>1</b> ja <b>2</b> koskevat vain yllä eristettyä kolmen sanan jonoa. Raportti 05 ilmoittaa koko tekstin TER- ja Levenshtein-arvot, mutta ei yksilöi niissä valittuja SHIFT-operaatioita.</p>
+</div>
+<div class="signal-label">Mitkä mittarit tunnistavat tämän eron?</div>
+<div class="signal-strip"><span class="metricchip">TER · SHIFT (mahdollinen)</span><span class="metricchip">SANATASON LEVENSHTEIN</span><span class="metricchip">JACCARD 2-GRAMMI</span><span class="metricchip">JACCARD 3-GRAMMI</span><span class="metricchip">LEMMA-BIGRAMMIRETENTIO</span></div>
+<div class="direct tone-purple"><b>Miksi muutos näkyy monessa mittarissa?</b> TER tunnistaa mahdollisen <b>siirron</b>. Levenshtein mittaa vaadittavat <b>muokkaukset</b>. Jaccard ja lemma-bigrammiretention näkevät sen, että <b>peräkkäisten sanojen järjestys vaihtui</b>, vaikka samat sanat ovat yhä tekstissä.</div><div class="direction-note distance"><b>TER ja Levenshtein: prosentti ↑ = enemmän muokkausoperaatioita suhteessa vertailupituuteen.</b> <b>35 %</b> tarkoittaa noin 35 operaatiota / 100 vertailusanaa, <b>ei</b> sitä, että 35 % sanoista muuttui. <span class="direction">0 % = ei muokkaustarvetta.</span></div>
+</article>
+<article class="case" id="ngrams">
+<div class="casehead"><div class="case-no">3</div><div><h3>Mihin kahden ja kolmen sanan jaksot katoavat?</h3><small>BIGRAMMI / TRIGRAMMI</small></div></div>
+<div class="pair"><div class="ver old">V1 · 1</div><div class="quotation">…<mark class="keep">heräsi eloon ja</mark> ryömi <mark class="cut">kennostaan esiin</mark>…</div>
+<div class="ver new">V2 · 2</div><div class="quotation">…<mark class="keep">heräsi eloon ja</mark> ryömi <mark class="add">esiin kennostaan</mark>…</div></div>
+<div class="subunit">BIGRAMMI = 2 PERÄKKÄISTÄ SANAA — IKKUNA LIUKUU YHDEN SANAN KERRALLAAN</div>
+<div class="ngrid"><div class="ngramcol"><strong>V1: kaksi vanhaa sanaparia</strong><div class="pillrow"><span class="pill old">ryömi | kennostaan</span><span class="pill old">kennostaan | esiin</span></div></div>
+<div class="ngramcol"><strong>V2: kaksi uutta sanaparia</strong><div class="pillrow"><span class="pill new">ryömi | esiin</span><span class="pill new">esiin | kennostaan</span></div></div></div>
+<div class="subunit">TRIGRAMMI = 3 PERÄKKÄISTÄ SANAA — SAMALLA TAVALLA YKSI SANA ETEENPÄIN</div>
+<div class="ngrid"><div class="ngramcol"><strong>V1: kolme sanaa kerralla</strong><div class="pillrow"><span class="pill old">ja | ryömi | kennostaan</span><span class="pill old">ryömi | kennostaan | esiin</span></div></div>
+<div class="ngramcol"><strong>V2: uudet kolmen sanan jaksot</strong><div class="pillrow"><span class="pill new">ja | ryömi | esiin</span><span class="pill new">ryömi | esiin | kennostaan</span></div></div></div>
+<div class="direct tone-blue"><b>Mutta tämä säilyi:</b> <span class="pill stay">heräsi | eloon | ja</span>. Yksi siirto rikkoo lähellään useita bigrammeja ja trigrammeja, vaikka yksikään näistä sanoista ei kadonnut.</div>
+<div class="measure"><div class="what"><strong>JACCARD 2-GRAMMI</strong><em>Kuinka suuri osa kaikkien <u>erilaisten</u> kahden sanan jaksojen joukosta on molemmille yhteisiä?</em></div><div class="what"><strong>JACCARD 3-GRAMMI</strong><em>Sama kolmella sanalla: tiukempi ilmausten säilymisen mittari.</em></div></div>
+<p class="fine">Jaccard vertaa sanamuotoja ja niiden peräkkäistä järjestystä. Lemma-bigrammiretention vertaa peräkkäisiä perusmuotoja: taivutus voi muuttua, mutta sanaparin lemmojen ja järjestyksen on säilyttävä.</p><div class="direction-note"><b>Jaccard: 0 = ei yhtään yhteistä jaksoa, 1 = täsmälleen samat jaksot.</b> Tässä siirto vaihtaa sanaparit ja kolmen sanan jaksot → <span class="direction">Jaccard yleensä ↓</span> (jos vanhat jaksot eivät säily muualla). <b>Koko tekstissä:</b> bigrammit <b>0,346</b> = 34,6 % yhteisiä jaksoja; trigrammit <b>0,244</b> = 24,4 %. Osuus lasketaan erilaisten jaksojen yhteisjoukosta.</div><div class="jaccard-key"><span><b>↓ Pienempi Jaccard</b> = vähemmän yhteisiä sanajaksoja, enemmän erilaisuutta.</span><span><b>↑ Suurempi Jaccard</b> = enemmän yhteisiä sanajaksoja, enemmän samankaltaisuutta.</span></div>
+</article>
+<article class="case" id="lemma">
+<div class="casehead"><div class="case-no">4</div><div><h3>Sanavalinta vaihtuu — tai vain taivutus muuttuu</h3><small>RETENTIO / LEMMA / LEMMA-BIGRAMMI</small></div></div>
+<div class="pair"><div class="ver old">V1 · 1</div><div class="quotation"><mark class="keep">Maija vaikeni</mark> <mark class="cut">heti</mark> <mark class="keep">ja katsoi kysyvästi</mark> <mark class="morph">kokeneempaan</mark> <mark class="keep">ystäväänsä.</mark></div>
+<div class="ver new">V2 · 2</div><div class="quotation"><mark class="keep">Maija vaikeni</mark> <mark class="add">oitis</mark> <mark class="keep">ja katsoi kysyvästi</mark> <mark class="morph">kokeneempaa</mark> <mark class="keep">ystäväänsä.</mark></div></div>
+<div class="retain">
+<div class="retain-item"><b>SANAMUOTORETENTIO</b><div class="mini-pair"><mark class="morph">kokeneempaan</mark> ≠ <mark class="morph">kokeneempaa</mark></div><p>Näkyvät muodot ovat erilaisia → tämä kohta ei säily <em>täsmälleen samassa muodossa</em>.</p></div>
+<div class="retain-item"><b>LEMMARETENTIO</b><div class="mini-pair"><span class="pill stay">kokenut</span> = <span class="pill stay">kokenut</span></div><p>Lemman eli perusmuodon tasolla sana säilyy, vaikka taivutus muuttuu.</p></div>
+<div class="retain-item"><b>LEMMA-BIGRAMMIRETENTIO</b><div class="mini-pair"><span class="pill stay">kokenut | ystävä</span></div><p>Myös perusmuotojen <em>kahden sanan järjestys</em> säilyy.</p></div>
+</div>
+<div class="direct tone-amber"><b>Suunnattu kysymys V1 → V2:</b> kuinka paljon 1. version sanamateriaalia löytyy 2. versiosta? <mark class="cut">heti</mark> → <mark class="add">oitis</mark> muuttaa myös perussanan; <mark class="morph">kokeneempaan</mark> → <mark class="morph">kokeneempaa</mark> muuttaa vain muotoa. Retentio laskee säilymistä koko tekstissä, ei “täsmälleen 77,9 % sanoista ennallaan samoilla paikoilla”.</div><div class="direction-note"><b>Retentio: suurempi % = enemmän V1:n sanoja tai lemmoja säilyy.</b> ”heti” → ”oitis” ei yksin pudota sanamuotoretentiota, sillä ”heti” esiintyy V2:ssa muuallakin. <mark class="cut">miltei</mark> → <mark class="add">liki</mark>: ”miltei” katoaa kokonaan → sanamuotoretentio ↓.</div>
+</article>
+<article class="case" id="lev">
+<div class="casehead"><div class="case-no">5</div><div><h3>Yksi pilkku on muokkaus — mutta millä tasolla?</h3><small>LEVENSHTEIN / TER / VÄLIMERKIT</small></div></div>
+<div class="pair"><div class="ver old">V1 · 1</div><div class="quotation">…hän rupesi surisemaan hiljaisella<mark class="punct">,</mark> mutta kirkkaalla äänellä.</div>
+<div class="ver new">V2 · 2</div><div class="quotation">…hän rupesi surisemaan hiljaisella mutta kirkkaalla äänellä.</div></div>
+<div class="minicompare"><div class="side">hiljaisella <mark class="punct">,</mark> mutta</div><div aria-hidden="true" class="arr">→</div><div class="side">hiljaisella mutta</div></div>
+<div class="metricrow">
+<div class="mini-metric"><b>MERKKI-LEVENSHTEIN</b><span>Poistunut pilkku on vähintään yksi merkkimuokkaus.</span></div>
+<div class="mini-metric"><b>SANA-LEVENSHTEIN</b><span>Jos välimerkit poistetaan ennen laskentaa, sanajono on tässä kohdassa täsmälleen sama.</span></div>
+<div class="mini-metric"><b>TER · VÄLIMERKIT MUKANA</b><span>Pilkku voi vaikuttaa tokenitason editointiin. TER voi lisäksi käyttää SHIFT-operaatiota.</span></div>
+</div>
+<div class="direct tone-purple"><b>Levenshtein käytännössä:</b> etsitään pienin määrä <b>lisäyksiä, poistoja ja korvauksia</b>, jolla V1 saadaan V2-muotoon. Sanatason laskennassa <mark class="cut">heti</mark> → <mark class="add">oitis</mark> voi olla yksi sanan korvaus, mutta merkkitasolla tarvitaan useita kirjainmuokkauksia.</div>
+<div class="measure"><div class="what"><strong>NORMALISOITU LEVENSHTEIN</strong><em>Merkkietäisyys suhteutetaan tekstin pituuteen → samankaltaisuus 0–1 (1 = sama).</em></div><div class="what"><strong>SANAEDITOINTIPROSENTTI</strong><em>Muokkausoperaatiot suhteessa vertailutekstin tokenmäärään; ei muuttuneiden sanojen osuus.</em></div></div><div class="direction-note distance"><b>Kaksi eri lukusuuntaa:</b> <span class="direction">Levenshtein-etäisyys ↑ = enemmän edittejä</span> (esim. 212 / 586 = <b>36,177 %</b> editointisuhde). <b>Normalisoitu samankaltaisuus ↑ = enemmän samaa</b> (0,747 = 74,7 % laskennallista merkkisamankaltaisuutta). Kumpikaan prosentti ei ole suoraan muuttuneiden sanojen osuus.</div>
+</article>
+<article class="case" id="mattr">
+<div class="casehead"><div class="case-no">6</div><div><h3>Kuinka vaihtelevaa sanasto on tekstin eri kohdissa?</h3><small>MATTR-50 · SANASTON MONIMUOTOISUUS</small></div></div>
+<div class="pair"><div class="ver old">V1 · 1</div><div class="quotation">… kuumuus <mark class="keep">ja</mark> tungos … ohitseen, <mark class="cut">ja</mark> niin kova oli kiire…</div>
+<div class="ver new">V2 · 2</div><div class="quotation">… kuumuus <mark class="keep">ja</mark> tungos … ohitseen<mark class="punct">.</mark> Niin kova oli kiire…</div></div>
+<div class="subunit">MATTR-50 = kuinka moni 50 peräkkäisestä sanasta on eri sanamuotoa?</div>
+<div class="mattr-repeat"><b>”ja” toistuu</b><span>V1: <strong>2 kertaa</strong> → V2: <strong>1 kerran</strong></span><small>Vähemmän toistoa tässä 50 sanan näytteessä · 44 → 45 erilaista sanamuotoa.</small></div><div class="windowcolumns">
+<div class="window"><h4>V1 · kappaleen 50 ensimmäistä sanaa</h4><div class="threshold"><div class="windowbar"><span style="width:88%"></span><span class="repeat" style="width:12%"></span></div><div class="num">44 / 50</div></div><div class="fine">44 erilaista sanamuotoa, 6 jo esiintyneen muodon toistoa</div></div>
+<div class="window"><h4>V2 · vastaavan kappaleen 50 ensimmäistä sanaa</h4><div class="threshold"><div class="windowbar"><span style="width:90%"></span><span class="repeat" style="width:10%"></span></div><div class="num">45 / 50</div></div><div class="fine">45 erilaista sanamuotoa, 5 jo esiintyneen muodon toistoa</div></div>
+</div>
+<div class="direct tone-teal"><b>Katso vihreää ja punaista ”ja”-sanaa:</b> toinen esiintymä poistuu. Tämä vähentää yhden sanan toistoa. <b>MATTR-50</b> mittaa 50 sanan ikkunoiden sanamuotojen monimuotoisuutta; muillakin muokkauksilla on vaikutusta.</div><div class="direction-note"><b>MATTR 0…1: suurempi = enemmän erilaisia sanamuotoja, ei suurempi ero V1:hen.</b> Näytteet: <b>44/50 = 0,88 → 45/50 = 0,90</b> (↑). Koko teksti: <b>0,909 → 0,915</b> (↑). Yksi toiston poisto ei yksin selitä koko tekstin muutosta.</div>
+<p class="fine">44/50 ja 45/50 ovat tässä kuvan havainnollistavat, 50 sanan alkupätkistä yksinkertaisella sanajaolla lasketut arvot; ne eivät ole koko tekstin MATTR-tuloksia.</p>
+</article>
+<article class="case" id="rakenne">
+<div class="casehead"><div class="case-no">7</div><div><h3>Yhdestä virkkeestä tulee kaksi</h3><small>LAUSEMÄÄRÄ / SPLIT / BURROWS’ DELTA</small></div></div>
+<div class="pair"><div class="ver old">V1 · 1</div><div class="quotation">Hän veti Maijaa <mark class="cut">tämän</mark> kauniista kiiltävästä siivestä, joka oli <mark class="cut">vielä aivan</mark> pehmeä <mark class="cut">ja uusi ja ihmeen</mark> läpinäkyvä<mark class="punct">,</mark> hiljaiseen nurkkaan, missä hunajakennot olivat täpötäynnä mettä.</div>
+<div class="ver new">V2 · 2</div><div class="quotation">Hän veti Maijaa kauniista kiiltävästä siivestä, joka oli <mark class="add">uutuuttaan</mark> vielä pehmeä ja läpinäkyvä<mark class="punct">.</mark> <mark class="add">He menivtä</mark> hiljaiseen nurkkaan, missä hunajakennot olivat täpötäynnä mettä.</div></div>
+<div class="road"><div class="lane old">V1 · 1 virke</div><div aria-hidden="true" class="way">→</div><div class="lane new">V2 · 2 virkettä</div></div>
+<div class="measure"><div class="what"><strong>LAUSEMÄÄRÄ / SPLIT</strong><em>Pisteen ja uuden subjektin kohdalla 1 virke jakaantuu 2 virkkeeksi.</em></div><div class="what"><strong>CLASSIC BURROWS’ DELTA</strong><em>Yleisten sanamuotojen käyttöprofiilin etäisyys tekstijaksojen välillä.</em></div></div>
+<div class="structure-note"><b>Delta ei osoita yhtä muokkausta.</b> Se vertaa mm. toistuvien yleisten sanojen (kuten <span class="pill stay">hän</span>, <span class="pill stay">ja</span>, <span class="pill stay">oli</span>) suhteellista käyttöä eri tekstijaksoissa. Sama sanajärjestyksen siirto voi näkyä TERissä mutta ei muuttaa sanojen frekvenssejä lainkaan. MFW tarkoittaa analyysiin valittujen <b>yleisimpien sanojen määrää</b>.</div><div class="direction-note profile"><b>Burrows’ Delta: 0 = samat vertailtujen yleisten sanojen käyttöprofiilit; suurempi = erilaisemmat profiilit.</b> Esim. <b>0,404</b> on suurempi etäisyys kuin <b>0,197</b>, mutta arvot tulevat eri MFW-asetuksista. <span class="direction">1 ei ole yläraja.</span> “tämä” → “hän” voi muuttaa frekvenssejä; pelkkä sanojen siirto ei muuta niitä.</div>
+<p class="fine">Lainaus vastaa V2-tiedostoa sellaisenaan, myös kirjoitusasun “menivtä” osalta. Koko tekstin lausemäärä kertoo rakenteen muutoksesta, ei yksilöi kaikkia jakamisia tai yhdistämisiä.</p>
+</article>
+</section>
+<section class="new9-section" id="trankit-vertailu"><h2>V1–V2 ja Trankit — päällekkäisyydet</h2><div class="v9-table-wrap"><table class="v9-compare"><thead><tr><th>V1–V2-mittari</th><th>Trankit-raportin mittari/piirre</th><th>Päällekkäisyys</th></tr></thead><tbody><tr><td><strong>MATTR-50</strong></td><td>TTR, CorrectedAdj/Noun/VerbVariation</td><td>Sanaston monimuotoisuus; eri laskentatapa</td></tr><tr><td><strong>Lausemäärä</strong></td><td>MLS (keskimääräinen virkepituus), MLC</td><td>Virkerakenne; täydentävät</td></tr><tr><td><strong>Sanamäärä</strong></td><td>Tokenien kokonaismäärä, MLS:n laskentapohja</td><td>Osittain sama perustieto</td></tr><tr><td><strong>Sanamuotoretentio</strong></td><td>Kohdistettujen editointien poistuneet ja lisätyt sanat</td><td>Sanaston säilyminen ja vaihtuminen; eri mittari</td></tr><tr><td><strong>Lemmaretentio</strong></td><td>Lemma Zipf, Lemma CD</td><td>Lemmoihin perustuva sanastotarkastelu; eri mittari</td></tr><tr><td><strong>Levenshtein / TER</strong></td><td>Kohdistetut editointiesimerkit ja paikallinen samankaltaisuus</td><td>Editointien tarkastelu; eri laskenta</td></tr><tr><td><strong>Välimerkkien editointi</strong></td><td>PUNCT-osuus</td><td>Välimerkit; muokkaus vs. yleisyys</td></tr><tr><td><strong>Burrows’ Delta</strong></td><td>Word Zipf, Word CD, FuncToContentRatio</td><td>Tyylin ja sanaston profilointi; eri mittarit</td></tr></tbody></table></div></section>
+<section class="new9-section" id="trankit-mittariluettelo"><h2>Nojonen et al Trankit TCBLEx</h2><p class="v9-lead">148 kielipiirrettä + 7 TCBLex-sanastomittaria · nimet ja selitteet ilman tulosarvoja.</p><h3 class="v9-grouphead">Tekstin rakenne ja luettavuus <small>(7)</small></h3><div class="v9-table-wrap"><table class="v9-catalog"><thead><tr><th>Mittari</th><th>Mitä mittaa</th><th>Esimerkki tarvittaessa</th></tr></thead><tbody><tr><td><code>ARI</code></td><td>automaattinen luettavuusindeksi</td><td></td></tr><tr><td><code>AvgSylPerSent</code></td><td>tavuja keskimäärin virkkeessä</td><td></td></tr><tr><td><code>ColemanLiau</code></td><td>merkkipohjainen luettavuusindeksi</td><td></td></tr><tr><td><code>F-K-GradeLevel</code></td><td>luettavuustaso virke- ja sanapituuden perusteella (tavut)</td><td></td></tr><tr><td><code>MLC</code></td><td>sanoja keskimäärin lauseessa (alustava lauserajaus)</td><td></td></tr><tr><td><code>MLS</code></td><td>sanoja keskimäärin virkkeessä</td><td></td></tr><tr><td><code>SMOG</code></td><td>monitavuisten sanojen luettavuusindeksi</td><td></td></tr></tbody></table></div><h3 class="v9-grouphead">Sanaston vaihtelu <small>(11)</small></h3><div class="v9-table-wrap"><table class="v9-catalog"><thead><tr><th>Mittari</th><th>Mitä mittaa</th><th>Esimerkki tarvittaessa</th></tr></thead><tbody><tr><td><code>CorrectedAdjVariation</code></td><td>adjektiivisanaston korjattu vaihtelu</td><td></td></tr><tr><td><code>CorrectedNounVariation</code></td><td>substantiivisanaston korjattu vaihtelu</td><td></td></tr><tr><td><code>CorrectedVerbVariation</code></td><td>verbisanaston korjattu vaihtelu</td><td></td></tr><tr><td><code>TTR</code></td><td>erilaisten sanamuotojen osuus</td><td></td></tr><tr><td><code>Word Zipf</code></td><td>sanamuodon yleisyys TCBLex-aineistossa (Zipf-asteikko)</td><td></td></tr><tr><td><code>Lemma Zipf</code></td><td>lemman yleisyys TCBLex-aineistossa (Zipf-asteikko)</td><td></td></tr><tr><td><code>Word CD</code></td><td>osuus TCBLex-osa-aineiston kirjoista, joissa sanamuoto esiintyy</td><td>8/100 kirjasta → 0,08 (kuvitteellinen)</td></tr><tr><td><code>Lemma CD</code></td><td>osuus TCBLex-osa-aineiston kirjoista, joissa lemma esiintyy</td><td></td></tr><tr><td><code>Word syllables</code></td><td>tavuja sanamuodossa</td><td></td></tr><tr><td><code>Lemma MPS</code></td><td>lemman eri taivutusmuotojen määrä TCBLex-aineistossa</td><td></td></tr><tr><td><code>Word FSA</code></td><td>nuorin TCBLex-kirjojen kohdeikä, jossa sanamuoto esiintyy</td><td></td></tr></tbody></table></div><h3 class="v9-grouphead">Sanaluokat ja lausekkeet <small>(17)</small></h3><div class="v9-table-wrap"><table class="v9-catalog"><thead><tr><th>Mittari</th><th>Mitä mittaa</th><th>Esimerkki tarvittaessa</th></tr></thead><tbody><tr><td><code>ADJ</code></td><td>adjektiivi</td><td>kaunis</td></tr><tr><td><code>ADJPhrase</code></td><td>adjektiivilauseke</td><td>hyvin kaunis</td></tr><tr><td><code>ADP</code></td><td>adpositio</td><td>talon takana</td></tr><tr><td><code>ADV</code></td><td>adverbi</td><td>nopeasti</td></tr><tr><td><code>AUX</code></td><td>apuverbi</td><td>on lähtenyt</td></tr><tr><td><code>CCONJ</code></td><td>rinnastuskonjunktio</td><td>ja</td></tr><tr><td><code>FuncToContentRatio</code></td><td>funktiosanojen suhde sisältösanoihin</td><td></td></tr><tr><td><code>INTJ</code></td><td>huudahdussana</td><td>voi!</td></tr><tr><td><code>NOUN</code></td><td>substantiivi</td><td>talo</td></tr><tr><td><code>NOUNPhrase</code></td><td>substantiivilauseke</td><td>iso talo</td></tr><tr><td><code>NUM</code></td><td>lukusana</td><td>kolme</td></tr><tr><td><code>PRON</code></td><td>pronomini</td><td>hän</td></tr><tr><td><code>PROPN</code></td><td>erisnimi</td><td>Maija</td></tr><tr><td><code>PUNCT</code></td><td>välimerkki</td><td>,</td></tr><tr><td><code>SCONJ</code></td><td>alistuskonjunktio</td><td>koska</td></tr><tr><td><code>VERB</code></td><td>verbi</td><td>juoksee</td></tr><tr><td><code>VERBPhrase</code></td><td>verbilauseke</td><td>voi lähteä</td></tr></tbody></table></div><h3 class="v9-grouphead">Taivutus ja johdokset <small>(72)</small></h3><div class="v9-table-wrap"><table class="v9-catalog"><thead><tr><th>Mittari</th><th>Mitä mittaa</th><th>Esimerkki tarvittaessa</th></tr></thead><tbody><tr><td><code>Abbr=Yes</code></td><td>lyhenne</td><td>esim.</td></tr><tr><td><code>AdpType=Post</code></td><td>postpositio</td><td>talon takana</td></tr><tr><td><code>AdpType=Prep</code></td><td>prepositio</td><td>ilman rahaa</td></tr><tr><td><code>Case=Abe</code></td><td>abessiivi: ilman</td><td>rahatta</td></tr><tr><td><code>Case=Abl</code></td><td>ablatiivi: pois päältä</td><td>pöydältä</td></tr><tr><td><code>Case=Acc</code></td><td>akkusatiivi: objektin sija</td><td>minut</td></tr><tr><td><code>Case=Ade</code></td><td>adessiivi: päällä / luona</td><td>pöydällä</td></tr><tr><td><code>Case=All</code></td><td>allatiivi: jollekin / päälle</td><td>pöydälle</td></tr><tr><td><code>Case=Com</code></td><td>komitatiivi: mukana</td><td>lapsineen</td></tr><tr><td><code>Case=Ela</code></td><td>elatiivi: sisältä</td><td>talosta</td></tr><tr><td><code>Case=Ess</code></td><td>essiivi: jonakin</td><td>opettajana</td></tr><tr><td><code>Case=Gen</code></td><td>genetiivi: omistus / määrite</td><td>talon</td></tr><tr><td><code>Case=Ill</code></td><td>illatiivi: sisään</td><td>taloon</td></tr><tr><td><code>Case=Ine</code></td><td>inessiivi: sisällä</td><td>talossa</td></tr><tr><td><code>Case=Ins</code></td><td>instruktiivi: keinolla</td><td>paljain jaloin</td></tr><tr><td><code>Case=Nom</code></td><td>nominatiivi: perusmuoto</td><td>talo</td></tr><tr><td><code>Case=Par</code></td><td>partitiivi</td><td>taloa</td></tr><tr><td><code>Case=Tra</code></td><td>translatiivi: muuttuminen</td><td>opettajaksi</td></tr><tr><td><code>Connegative=Yes</code></td><td>pääverbin kieltomuoto</td><td>ei tule → tule; älä mene → mene</td></tr><tr><td><code>Degree=Cmp</code></td><td>komparatiivimuoto</td><td>parempi</td></tr><tr><td><code>Degree=Pos</code></td><td>perusaste eli positiivimuoto</td><td>hyvä</td></tr><tr><td><code>Degree=Sup</code></td><td>superlatiivimuoto</td><td>paras</td></tr><tr><td><code>Derivation=Inen</code></td><td>inen-johdos</td><td>sininen</td></tr><tr><td><code>Derivation=Ja</code></td><td>ja-tekijäjohdos</td><td>lukija</td></tr><tr><td><code>Derivation=Lainen</code></td><td>lainen-johdos</td><td>suomalainen</td></tr><tr><td><code>Derivation=Llinen</code></td><td>llinen-johdos</td><td>mahdollinen</td></tr><tr><td><code>Derivation=Tar</code></td><td>tar-johdos</td><td>kuningatar</td></tr><tr><td><code>Derivation=Ton</code></td><td>ton-johdos</td><td>huoleton</td></tr><tr><td><code>Derivation=Ttain</code></td><td>ttain-johdos</td><td>päivittäin</td></tr><tr><td><code>Derivation=U</code></td><td>u-johdos</td><td></td></tr><tr><td><code>Derivation=Vs</code></td><td>us/ys-johtiminen sana</td><td>julkisuus</td></tr><tr><td><code>Foreign=Yes</code></td><td>vieraskielinen sana</td><td>bonjour</td></tr><tr><td><code>InfForm=1</code></td><td>1. infinitiivi</td><td>lukea</td></tr><tr><td><code>InfForm=2</code></td><td>2. infinitiivi</td><td>lukiessa</td></tr><tr><td><code>InfForm=3</code></td><td>3. infinitiivi</td><td>lukemassa</td></tr><tr><td><code>Mood=Cnd</code></td><td>konditionaali</td><td>lukisi</td></tr><tr><td><code>Mood=Imp</code></td><td>imperatiivi</td><td>lue!</td></tr><tr><td><code>Mood=Ind</code></td><td>indikatiivi</td><td>lukee</td></tr><tr><td><code>NumType=Card</code></td><td>perusluku</td><td>kolme</td></tr><tr><td><code>NumType=Ord</code></td><td>järjestysluku</td><td>kolmas</td></tr><tr><td><code>Number=Plur</code></td><td>monikko</td><td>talot</td></tr><tr><td><code>Number=Sing</code></td><td>yksikkö</td><td>talo</td></tr><tr><td><code>Number[psor]=Plur</code></td><td>monikollinen omistaja</td><td>kirjamme</td></tr><tr><td><code>Number[psor]=Sing</code></td><td>yksiköllinen omistaja</td><td>kirjani</td></tr><tr><td><code>PartForm=Agt</code></td><td>agenttipartisiippi</td><td>äidin tekemä</td></tr><tr><td><code>PartForm=Neg</code></td><td>kieltopartisiippi</td><td>tekemätön</td></tr><tr><td><code>PartForm=Past</code></td><td>mennyt partisiippi</td><td>tehnyt</td></tr><tr><td><code>PartForm=Pres</code></td><td>nykyhetken partisiippi</td><td>tekevä</td></tr><tr><td><code>Person=0</code></td><td>nollapersoona</td><td>Täällä tarkenee.</td></tr><tr><td><code>Person=1</code></td><td>1. persoona</td><td>luen</td></tr><tr><td><code>Person=2</code></td><td>2. persoona</td><td>luet</td></tr><tr><td><code>Person=3</code></td><td>3. persoona</td><td>lukee</td></tr><tr><td><code>Person[psor]=1</code></td><td>1. persoonan omistusliite</td><td>kirjani</td></tr><tr><td><code>Person[psor]=2</code></td><td>2. persoonan omistusliite</td><td>kirjasi</td></tr><tr><td><code>Person[psor]=3</code></td><td>3. persoonan omistusliite</td><td>kirjansa</td></tr><tr><td><code>Polarity=Neg</code></td><td>kieltoverbi</td><td>en, et, ei, eivät, älä</td></tr><tr><td><code>PronType=Dem</code></td><td>demonstratiivipronomini</td><td>tämä</td></tr><tr><td><code>PronType=Ind</code></td><td>indefiniittipronomini</td><td>joku</td></tr><tr><td><code>PronType=Int</code></td><td>kysymyspronomini</td><td>kuka</td></tr><tr><td><code>PronType=Prs</code></td><td>persoonapronomini</td><td>hän</td></tr><tr><td><code>PronType=Rcp</code></td><td>resiprookkipronomini</td><td>toisensa</td></tr><tr><td><code>PronType=Rel</code></td><td>relatiivipronomini</td><td>joka</td></tr><tr><td><code>Reflex=Yes</code></td><td>refleksiivimuoto</td><td>itsensä</td></tr><tr><td><code>Style=Arch</code></td><td>vanhahtava tyyli</td><td>tuta (vanhassa Finnish TDT aineistossa annotoitu)</td></tr><tr><td><code>Style=Coll</code></td><td>puhekielinen tyyli</td><td>mä</td></tr><tr><td><code>Tense=Past</code></td><td>mennyt aikamuoto</td><td>luki</td></tr><tr><td><code>Tense=Pres</code></td><td>nykyinen aikamuoto</td><td>lukee</td></tr><tr><td><code>VerbForm=Fin</code></td><td>finiittinen eli persoonassa tai passiivissa taipuva verbimuoto</td><td>lukee, luetaan</td></tr><tr><td><code>VerbForm=Inf</code></td><td>infinitiivi</td><td>lukea</td></tr><tr><td><code>VerbForm=Part</code></td><td>partisiippi</td><td>lukenut</td></tr><tr><td><code>Voice=Act</code></td><td>aktiivi</td><td>kirjoittaa</td></tr><tr><td><code>Voice=Pass</code></td><td>passiivi</td><td>kirjoitetaan</td></tr></tbody></table></div><h3 class="v9-grouphead">Syntaktiset suhteet <small>(48)</small></h3><div class="v9-table-wrap"><table class="v9-catalog"><thead><tr><th>Mittari</th><th>Mitä mittaa</th><th>Esimerkki tarvittaessa</th></tr></thead><tbody><tr><td><code>MaxTreeDepth</code></td><td>virkkeen pisimmän syntaktisen riippuvuusketjun syvyys</td><td></td></tr><tr><td><code>MeanTreeDepth</code></td><td>riippuvuusrakenteen keskisyvyys</td><td></td></tr><tr><td><code>NestingOfClauses</code></td><td>sisäkkäiset sivulauseet</td><td>Tiedän, että hän sanoi, että tulee.</td></tr><tr><td><code>PreposingAdvcl</code></td><td>päälausetta edeltävä adverbiaalinen sivulause</td><td>Kun satoi, jäin kotiin.</td></tr><tr><td><code>StackingOfClauses</code></td><td>samaan päälauseeseen liittyvät sivulauseet</td><td>Jäin kotiin, koska satoi, vaikka halusin ulos.</td></tr><tr><td><code>acl</code></td><td>substantiivia määrittävä lausemainen rakenne</td><td>hänen tekemänsä työ</td></tr><tr><td><code>acl:relcl</code></td><td>relatiivilause</td><td>koira, joka haukkuu</td></tr><tr><td><code>advcl</code></td><td>adverbiaalinen sivulause tai lauseenvastike</td><td>Lähdin, kun satoi.</td></tr><tr><td><code>advmod</code></td><td>adverbimäärite</td><td>juoksi nopeasti</td></tr><tr><td><code>amod</code></td><td>adjektiivimäärite</td><td>kaunis talo</td></tr><tr><td><code>appos</code></td><td>appositio</td><td>Matti, veljeni, tuli.</td></tr><tr><td><code>aux</code></td><td>apuverbi</td><td>on tullut</td></tr><tr><td><code>aux:pass</code></td><td>passiivin apuverbi</td><td>on nähty</td></tr><tr><td><code>case</code></td><td>adpositiorakenne</td><td>talon edessä</td></tr><tr><td><code>cc</code></td><td>rinnastuskonjunktio</td><td>kissa ja koira</td></tr><tr><td><code>cc:preconj</code></td><td>rinnastusparin alkuosa</td><td>joko tänään tai huomenna</td></tr><tr><td><code>ccomp</code></td><td>lausemuotoinen täydennys</td><td>Tiedän, että hän tulee.</td></tr><tr><td><code>compound</code></td><td>yhdyssuhde / yhdysrakenne</td><td></td></tr><tr><td><code>compound:nn</code></td><td>substantiivien yhdyssuhde</td><td></td></tr><tr><td><code>compound:prt</code></td><td>partikkeliverbin partikkeli</td><td>kävi ilmi → ilmi</td></tr><tr><td><code>conj</code></td><td>rinnasteinen lauseenjäsen</td><td>kissa ja koira</td></tr><tr><td><code>cop</code></td><td>kopulaverbi</td><td>Hän on opettaja.</td></tr><tr><td><code>cop:own</code></td><td>omistusrakenteen kopula</td><td>Minulla on kirja.</td></tr><tr><td><code>csubj</code></td><td>lausemuotoinen subjekti</td><td>Että hän jäi, yllätti minut.</td></tr><tr><td><code>csubj:cop</code></td><td>kopularakenteen lausesubjekti</td><td>On selvää, että hän tulee.</td></tr><tr><td><code>det</code></td><td>määräävä määrite</td><td>tämä kirja</td></tr><tr><td><code>discourse</code></td><td>keskustelupartikkeli</td><td>No, mennään.</td></tr><tr><td><code>fixed</code></td><td>kiinteä sanaliitto</td><td>sen sijaan</td></tr><tr><td><code>flat</code></td><td>tasarakenteinen nimiketju</td><td>Jean Sibelius</td></tr><tr><td><code>flat:foreign</code></td><td>monisanaisen vieraskielisen ilmauksen osa</td><td>carpe diem → diem</td></tr><tr><td><code>flat:name</code></td><td>moniosaisen erisnimen osa</td><td>Matti Meikäläinen → Meikäläinen</td></tr><tr><td><code>goeswith</code></td><td>sanaksi kuuluva irto-osa</td><td>kirjoit tus</td></tr><tr><td><code>mark</code></td><td>sivulauseen merkitsin</td><td>koska sataa</td></tr><tr><td><code>nmod</code></td><td>substantiivimäärite</td><td>talon ovi</td></tr><tr><td><code>nmod:gobj</code></td><td>objektigenetiivi eli genetiivimuotoinen objektimäärite</td><td>kirjan lukeminen → kirjan</td></tr><tr><td><code>nmod:gsubj</code></td><td>subjektigenetiivi eli genetiivimuotoinen tekijämäärite</td><td>lapsen nukkuminen → lapsen</td></tr><tr><td><code>nmod:poss</code></td><td>genetiivimäärite, esimerkiksi omistussuhteessa</td><td>minun kirjani</td></tr><tr><td><code>nsubj</code></td><td>subjekti</td><td>Koira haukkuu.</td></tr><tr><td><code>nsubj:cop</code></td><td>kopulalauseen subjekti</td><td>Hän on opettaja.</td></tr><tr><td><code>nummod</code></td><td>lukumäärämäärite</td><td>kolme kissaa</td></tr><tr><td><code>obj</code></td><td>objekti</td><td>Luen kirjaa.</td></tr><tr><td><code>obl</code></td><td>obliikvi / adverbiaalitäydennys</td><td>Käyn koulussa.</td></tr><tr><td><code>orphan</code></td><td>ellipsin jäljelle jäänyt jäsen</td><td>Maija söi omenan, Liisa päärynän.</td></tr><tr><td><code>parataxis</code></td><td>väljä lauserinnastus</td><td>Tulin, näin, voitin.</td></tr><tr><td><code>root</code></td><td>virkkeen syntaktinen pääsana</td><td>Koira haukkuu. → haukkuu</td></tr><tr><td><code>vocative</code></td><td>puhuttelu</td><td>Maija, tule tänne!</td></tr><tr><td><code>xcomp</code></td><td>avoin lausetäydennys</td><td>Haluan lähteä.</td></tr><tr><td><code>xcomp:ds</code></td><td>objektin ohjaama lausetäydennys (Infinitiivinen lausetäydennys, jolla on hallitsevasta lauseesta poikkeava subjekti.)</td><td>Sain hänet itkemään.</td></tr></tbody></table></div><p class="v9-caveat">NestingOfClauses, StackingOfClauses ja MLC ovat alkuperäisen raportin mukaan alustavia syntaksin UD-heuristiikkoja. Esimerkit havainnollistavat kieliopillisia käsitteitä, eivät näiden virkkeiden Trankit-laskennan tuloksia.</p></section>
+
+</main>
+<script>
+(function(){
+  const board=document.getElementById('atlas'), svg=board.querySelector('svg.atlas-links');
+  function draw(){
+    svg.replaceChildren(); if(window.matchMedia('(max-width:1060px)').matches)return;
+    const bb=board.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${bb.width} ${bb.height}`);
+    board.querySelectorAll('.callout[data-to]').forEach(note=>{
+      const target=document.getElementById(note.dataset.to);if(!target)return;
+      const a=note.getBoundingClientRect(),b=target.getBoundingClientRect();
+      const left=note.dataset.side==='left',x1=(left?a.right:a.left)-bb.left,y1=a.top+a.height/2-bb.top;
+      const x2=b.left+b.width/2-bb.left,y2=b.top+b.height/2-bb.top;
+      const color=getComputedStyle(note).borderTopColor,sign=left?1:-1;
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d',`M${x1},${y1} C${x1+55*sign},${y1} ${x2-40*sign},${y2} ${x2},${y2}`);
+      path.setAttribute('fill','none');path.setAttribute('stroke',color);path.setAttribute('stroke-width','2');path.setAttribute('stroke-opacity','.72');
+      svg.append(path);
+      const end=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      end.setAttribute('cx',x2);end.setAttribute('cy',y2);end.setAttribute('r','4');end.setAttribute('fill',color);svg.append(end);
+    });
+  }
+  window.addEventListener('load',draw);window.addEventListener('resize',draw);
+  if(document.fonts)document.fonts.ready.then(draw);
+})();
+</script>
+</body></html>
